@@ -1,20 +1,22 @@
 # 🛡️ CloudKeepAlive MCP
 
-[![PyPI version](https://img.shields.io/pypi/v/cloud-keepalive-mcp?color=blue)](https://pypi.org/project/cloud-keepalive-mcp/)
-[![Total downloads](https://static.pepy.tech/badge/cloud-keepalive-mcp)](https://pepy.tech/project/cloud-keepalive-mcp)
-[![Monthly downloads](https://static.pepy.tech/badge/cloud-keepalive-mcp/month)](https://pepy.tech/project/cloud-keepalive-mcp)
-[![Weekly downloads](https://img.shields.io/pypi/dw/cloud-keepalive-mcp)](https://pypistats.org/packages/cloud-keepalive-mcp)
-[![Python](https://img.shields.io/pypi/pyversions/cloud-keepalive-mcp)](https://pypi.org/project/cloud-keepalive-mcp/)
+[![PyPI version](https://img.shields.io/pypi/v/cloud-keepalive-mcp?color=blue&cacheSeconds=300)](https://pypi.org/project/cloud-keepalive-mcp/)
+[![PyPI Stats](https://img.shields.io/badge/PyPI_Downloads-pepy.tech-007ec6?logo=pypi&logoColor=white)](https://pepy.tech/project/cloud-keepalive-mcp)
+[![Python](https://img.shields.io/pypi/pyversions/cloud-keepalive-mcp?cacheSeconds=300)](https://pypi.org/project/cloud-keepalive-mcp/)
 [![License](https://img.shields.io/github/license/Anandtripathiii/cloud-keepalive-mcp)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/Anandtripathiii/cloud-keepalive-mcp?style=social)](https://github.com/Anandtripathiii/cloud-keepalive-mcp)
+
+[![CloudKeepAlive MCP server](https://glama.ai/mcp/servers/Anandtripathiii/cloud-keepalive-mcp/badge)](https://glama.ai/mcp/servers/Anandtripathiii/cloud-keepalive-mcp)
 
 <!-- mcp-name: io.github.Anandtripathiii/cloud-keepalive-mcp -->
 
 > **Universal Anti-Cold-Start & Keep-Alive Guard** for **Render, Fly.io, Glitch, Koyeb, Railway, Vercel**, and custom cloud deployments — straight from your AI editor, terminal, or 24/7 in the cloud.
 
-[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_MCP_Server-0098FF?style=for-the-badge&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=cloud-keepalive&config=%7B%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22cloud-keepalive-mcp%22%5D%7D)
-[![Install in VS Code Insiders](https://img.shields.io/badge/VS_Code_Insiders-Install_MCP_Server-24bfa5?style=for-the-badge&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=cloud-keepalive&config=%7B%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22cloud-keepalive-mcp%22%5D%7D&quality=insiders)
-[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=cloud-keepalive&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyJjbG91ZC1rZWVwYWxpdmUtbWNwIl19)
+[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_MCP_Server-0098FF?style=for-the-badge&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%7B%22name%22%3A%22cloud-keepalive%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22cloud-keepalive-mcp%22%5D%7D)
+[![Install in VS Code Insiders](https://img.shields.io/badge/VS_Code_Insiders-Install_MCP_Server-24bfa5?style=for-the-badge&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect?url=vscode-insiders%3Amcp%2Finstall%3F%7B%22name%22%3A%22cloud-keepalive%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22cloud-keepalive-mcp%22%5D%7D)
+[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=cloud-keepalive&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyJjbG91ZC1rZWVwYWxpdmUtbWNwIl19)
+
+*(One-click buttons open VS Code, VS Code Insiders, or Cursor if installed on your device. If you use another editor like Antigravity, Claude, or Windsurf, use the one-line commands or JSON configs below.)*
 
 ---
 
