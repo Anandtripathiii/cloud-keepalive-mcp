@@ -1,0 +1,44 @@
+{
+  "name": "cloud-keepalive-mcp",
+  "displayName": "CloudKeepAlive MCP",
+  "description": "Keep Render, Fly.io, Glitch, Koyeb, Railway & Vercel deployments awake directly from VS Code — built by Anand Tripathi.",
+  "version": "1.0.1",
+  "publisher": "Anandtripathiii",
+  "icon": "icon.png",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Anandtripathiii/cloud-keepalive-mcp.git"
+  },
+  "homepage": "https://github.com/Anandtripathiii/cloud-keepalive-mcp",
+  "bugs": {
+    "url": "https://github.com/Anandtripathiii/cloud-keepalive-mcp/issues"
+  },
+  "engines": {
+    "vscode": "^1.99.0"
+  },
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "render",
+    "keep-alive",
+    "cold-start",
+    "flyio",
+    "glitch",
+    "copilot"
+  ],
+  "activationEvents": [],
+  "main": "./extension.js",
+  "contributes": {
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "cloudKeepAliveMcp",
+        "label": "CloudKeepAlive MCP (by Anand Tripathi)"
+      }
+    ]
+  }
+}

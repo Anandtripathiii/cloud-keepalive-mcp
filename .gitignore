@@ -7,3 +7,5 @@ build/
 watched_sites.json
 .DS_Store
 Thumbs.db
+*.vsix
+vscode-extension/node_modules/

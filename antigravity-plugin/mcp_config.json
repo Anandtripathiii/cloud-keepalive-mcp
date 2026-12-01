@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "cloud-keepalive": {
+      "command": "uvx",
+      "args": [
+        "cloud-keepalive-mcp"
+      ]
+    }
+  }
+}

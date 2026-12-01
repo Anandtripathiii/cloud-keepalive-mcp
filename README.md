@@ -1,4 +1,13 @@
-# 🛡️ CloudKeepAlive MCP
+<p align="center">
+  <img src="assets/icon.png" alt="CloudKeepAlive MCP Logo" width="96" height="96" />
+</p>
+
+<h1 align="center">CloudKeepAlive MCP</h1>
+
+<p align="center">
+  <strong>Universal Anti-Cold-Start &amp; Keep-Alive Guard</strong> for Render, Fly.io, Glitch, Koyeb, Railway &amp; Vercel.<br/>
+  Built by <a href="https://github.com/Anandtripathiii"><strong>Anand Tripathi (@Anandtripathiii)</strong></a>
+</p>
 
 [![PyPI version](https://img.shields.io/pypi/v/cloud-keepalive-mcp?color=blue&cacheSeconds=300)](https://pypi.org/project/cloud-keepalive-mcp/)
 [![PyPI Stats](https://img.shields.io/badge/PyPI_Downloads-pepy.tech-007ec6?logo=pypi&logoColor=white)](https://pepy.tech/project/cloud-keepalive-mcp)
@@ -10,13 +19,11 @@
 
 <!-- mcp-name: io.github.Anandtripathiii/cloud-keepalive-mcp -->
 
-> **Universal Anti-Cold-Start & Keep-Alive Guard** for **Render, Fly.io, Glitch, Koyeb, Railway, Vercel**, and custom cloud deployments — straight from your AI editor, terminal, or 24/7 in the cloud.
-
 [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_MCP_Server-0098FF?style=for-the-badge&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%7B%22name%22%3A%22cloud-keepalive%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22cloud-keepalive-mcp%22%5D%7D)
 [![Install in VS Code Insiders](https://img.shields.io/badge/VS_Code_Insiders-Install_MCP_Server-24bfa5?style=for-the-badge&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect?url=vscode-insiders%3Amcp%2Finstall%3F%7B%22name%22%3A%22cloud-keepalive%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22cloud-keepalive-mcp%22%5D%7D)
 [![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=cloud-keepalive&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyJjbG91ZC1rZWVwYWxpdmUtbWNwIl19)
 
-*(One-click buttons open VS Code, VS Code Insiders, or Cursor if installed on your device. If you use another editor like Antigravity, Claude, or Windsurf, use the one-line commands or JSON configs below.)*
+*(One-click buttons open VS Code, VS Code Insiders, or Cursor if installed on your device. See [`vscode-extension/`](vscode-extension/) for the branded VS Code extension and [`antigravity-plugin/`](antigravity-plugin/) for the Antigravity plugin.)*
 
 ---
 
@@ -108,6 +115,12 @@ Prerequisite: [`uv`](https://docs.astral.sh/uv/) installed (`powershell -Executi
   }
 }
 ```
+
+### Google Antigravity Plugin (`antigravity-plugin/`)
+Copy [`antigravity-plugin/`](antigravity-plugin/) into `~/.gemini/config/plugins/cloud-keepalive/` to bundle the MCP server, skill, logo, and starter prompts as a single toggleable plugin.
+
+### VS Code Extension (`vscode-extension/`)
+Install the `.vsix` extension from [`vscode-extension/`](vscode-extension/) (or build with `npx @vscode/vsce package` and run `code --install-extension cloud-keepalive-mcp-1.0.1.vsix`) to see **CloudKeepAlive MCP (by Anand Tripathi)** with its icon and README right inside VS Code's Extensions and MCP Servers list.
 
 ### Continue
 `.continue/mcpServers/cloudkeepalive.yaml`:
