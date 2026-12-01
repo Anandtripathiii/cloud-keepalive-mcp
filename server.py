@@ -676,7 +676,7 @@ def run_mcp_server():
                             },
                             "serverInfo": {
                                 "name": "cloud-keepalive-mcp",
-                                "version": "1.0.1",
+                                "version": "1.0.2",
                             },
                         },
                     })
