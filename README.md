@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/icon.png" alt="CloudKeepAlive MCP Logo" width="96" height="96" />
+  <img src="https://raw.githubusercontent.com/Anandtripathiii/cloud-keepalive-mcp/main/assets/icon.png?v=1.0.3" alt="CloudKeepAlive MCP Logo" width="96" height="96" />
 </p>
 
 <h1 align="center">CloudKeepAlive MCP</h1>
