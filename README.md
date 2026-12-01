@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Anandtripathiii/cloud-keepalive-mcp/main/assets/icon.png?v=1.0.3" alt="CloudKeepAlive MCP Logo" width="96" height="96" />
+  <img src="https://raw.githubusercontent.com/Anandtripathiii/cloud-keepalive-mcp/main/assets/icon.png?v=1.0.3" alt="CloudKeepAlive MCP Logo" width="84" height="84" />
 </p>
 
 <h1 align="center">CloudKeepAlive MCP</h1>
@@ -9,21 +9,27 @@
   Built by <a href="https://github.com/Anandtripathiii"><strong>Anand Tripathi (@Anandtripathiii)</strong></a>
 </p>
 
-[![PyPI version](https://img.shields.io/pypi/v/cloud-keepalive-mcp?color=blue&cacheSeconds=300)](https://pypi.org/project/cloud-keepalive-mcp/)
-[![PyPI Stats](https://img.shields.io/badge/PyPI_Downloads-pepy.tech-007ec6?logo=pypi&logoColor=white)](https://pepy.tech/project/cloud-keepalive-mcp)
-[![Python](https://img.shields.io/pypi/pyversions/cloud-keepalive-mcp?cacheSeconds=300)](https://pypi.org/project/cloud-keepalive-mcp/)
-[![License](https://img.shields.io/github/license/Anandtripathiii/cloud-keepalive-mcp)](LICENSE)
-[![GitHub stars](https://img.shields.io/github/stars/Anandtripathiii/cloud-keepalive-mcp?style=social)](https://github.com/Anandtripathiii/cloud-keepalive-mcp)
-
-[![CloudKeepAlive MCP server](https://glama.ai/mcp/servers/Anandtripathiii/cloud-keepalive-mcp/badge)](https://glama.ai/mcp/servers/Anandtripathiii/cloud-keepalive-mcp)
+<p align="center">
+  <a href="https://pypi.org/project/cloud-keepalive-mcp/"><img src="https://img.shields.io/pypi/v/cloud-keepalive-mcp?color=blue&cacheSeconds=300" alt="PyPI version" /></a>
+  <a href="https://pepy.tech/project/cloud-keepalive-mcp"><img src="https://img.shields.io/badge/PyPI_Downloads-pepy.tech-007ec6?logo=pypi&logoColor=white" alt="PyPI Stats" /></a>
+  <a href="https://pypi.org/project/cloud-keepalive-mcp/"><img src="https://img.shields.io/pypi/pyversions/cloud-keepalive-mcp?cacheSeconds=300" alt="Python" /></a>
+  <a href="https://glama.ai/mcp/servers/Anandtripathiii/cloud-keepalive-mcp"><img src="https://img.shields.io/badge/Glama_MCP-A_Quality-10b981" alt="Glama MCP" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/Anandtripathiii/cloud-keepalive-mcp" alt="License" /></a>
+  <a href="https://github.com/Anandtripathiii/cloud-keepalive-mcp"><img src="https://img.shields.io/github/stars/Anandtripathiii/cloud-keepalive-mcp?style=social" alt="GitHub stars" /></a>
+</p>
 
 <!-- mcp-name: io.github.Anandtripathiii/cloud-keepalive-mcp -->
 
-[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_MCP_Server-0098FF?style=for-the-badge&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%7B%22name%22%3A%22cloud-keepalive%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22cloud-keepalive-mcp%22%5D%7D)
-[![Install in VS Code Insiders](https://img.shields.io/badge/VS_Code_Insiders-Install_MCP_Server-24bfa5?style=for-the-badge&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect?url=vscode-insiders%3Amcp%2Finstall%3F%7B%22name%22%3A%22cloud-keepalive%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22cloud-keepalive-mcp%22%5D%7D)
-[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=cloud-keepalive&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyJjbG91ZC1rZWVwYWxpdmUtbWNwIl19)
+<p align="center">
+  <a href="https://marketplace.visualstudio.com/items?itemName=Anandtripathiii.cloud-keepalive-mcp"><img src="https://img.shields.io/badge/VS_Code_Marketplace-Install_Extension-C23B2E?style=for-the-badge&logo=visualstudiocode&logoColor=white" height="28" alt="VS Code Marketplace" /></a>
+  <a href="https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%7B%22name%22%3A%22cloud-keepalive%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22cloud-keepalive-mcp%22%5D%7D"><img src="https://img.shields.io/badge/VS_Code-Install_MCP-0098FF?style=for-the-badge&logo=visualstudiocode&logoColor=white" height="28" alt="Install in VS Code" /></a>
+  <a href="https://insiders.vscode.dev/redirect?url=vscode-insiders%3Amcp%2Finstall%3F%7B%22name%22%3A%22cloud-keepalive%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22cloud-keepalive-mcp%22%5D%7D"><img src="https://img.shields.io/badge/VS_Code_Insiders-Install_MCP-24bfa5?style=for-the-badge&logo=visualstudiocode&logoColor=white" height="28" alt="Install in VS Code Insiders" /></a>
+  <a href="https://cursor.com/install-mcp?name=cloud-keepalive&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyJjbG91ZC1rZWVwYWxpdmUtbWNwIl19"><img src="https://cursor.com/deeplink/mcp-install-dark.svg" height="28" alt="Add to Cursor" /></a>
+</p>
 
-*(One-click buttons open VS Code, VS Code Insiders, or Cursor if installed on your device. See [`vscode-extension/`](vscode-extension/) for the branded VS Code extension and [`antigravity-plugin/`](antigravity-plugin/) for the Antigravity plugin.)*
+<p align="center">
+  <em>One-click buttons open VS Code, VS Code Insiders, or Cursor if installed. See <a href="vscode-extension/"><code>vscode-extension/</code></a> and <a href="antigravity-plugin/"><code>antigravity-plugin/</code></a> for packaged extensions.</em>
+</p>
 
 ---
 
@@ -192,6 +198,16 @@ Local stdio/CLI mode stops if your PC shuts down or closes your editor. For **24
 
 - **Local stdio / CLI mode:** Pings only run while your computer and editor/terminal are powered on (auto wake-lock prevents *idle* sleep, not manual shutdown or lid-close). Use **Cloud Mode** (GitHub Actions / Cloudflare Worker) for 24/7 uptime when your PC is off.
 - **Responsible use:** Only monitor your own or authorized deployments, and respect your hosting provider's monthly free-tier compute limits (e.g., Render's 750 free hours/month) using `--duration` / `duration_hours`.
+
+---
+
+## 🏆 Directory & Quality Audit
+
+<p align="left">
+  <a href="https://glama.ai/mcp/servers/Anandtripathiii/cloud-keepalive-mcp">
+    <img src="https://glama.ai/mcp/servers/Anandtripathiii/cloud-keepalive-mcp/badge" width="360" alt="CloudKeepAlive MCP server on Glama" />
+  </a>
+</p>
 
 ---
 
