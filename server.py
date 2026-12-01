@@ -639,100 +639,103 @@ def send_json_rpc_response(res: dict):
 def run_mcp_server():
     log_debug("CloudKeepAlive MCP Server starting on stdio transport...")
 
-    while True:
-        try:
-            line = sys.stdin.readline()
-            if not line:
-                break
+    try:
+        while True:
+            try:
+                line = sys.stdin.readline()
+                if not line:
+                    break
 
-            line = line.strip()
-            if not line:
-                continue
+                line = line.strip()
+                if not line:
+                    continue
 
-            # Support Content-Length header framing if present
-            if line.startswith("Content-Length:"):
-                length = int(line.split(":")[1].strip())
-                # Read empty line separator
-                sys.stdin.readline()
-                raw_body = sys.stdin.read(length)
-                req = json.loads(raw_body)
-            else:
-                req = json.loads(line)
+                # Support Content-Length header framing if present
+                if line.startswith("Content-Length:"):
+                    length = int(line.split(":")[1].strip())
+                    # Read empty line separator
+                    sys.stdin.readline()
+                    raw_body = sys.stdin.read(length)
+                    req = json.loads(raw_body)
+                else:
+                    req = json.loads(line)
 
-            req_id = req.get("id")
-            method = req.get("method")
-            params = req.get("params", {})
+                req_id = req.get("id")
+                method = req.get("method")
+                params = req.get("params", {})
 
-            # MCP Protocol Handshake
-            if method == "initialize":
-                send_json_rpc_response({
-                    "jsonrpc": "2.0",
-                    "id": req_id,
-                    "result": {
-                        "protocolVersion": "2024-11-05",
-                        "capabilities": {
-                            "tools": {}
-                        },
-                        "serverInfo": {
-                            "name": "cloud-keepalive-mcp",
-                            "version": "1.0.0",
-                        },
-                    },
-                })
-            elif method == "notifications/initialized":
-                log_debug("MCP client initialized notification received.")
-
-            elif method == "tools/list":
-                send_json_rpc_response({
-                    "jsonrpc": "2.0",
-                    "id": req_id,
-                    "result": {
-                        "tools": MCP_TOOLS
-                    },
-                })
-
-            elif method == "tools/call":
-                tool_name = params.get("name")
-                arguments = params.get("arguments", {})
-                try:
-                    output = handle_tool_call(tool_name, arguments)
+                # MCP Protocol Handshake
+                if method == "initialize":
                     send_json_rpc_response({
                         "jsonrpc": "2.0",
                         "id": req_id,
                         "result": {
-                            "content": [
-                                {
-                                    "type": "text",
-                                    "text": json.dumps(output, indent=2),
-                                }
-                            ]
+                            "protocolVersion": "2024-11-05",
+                            "capabilities": {
+                                "tools": {}
+                            },
+                            "serverInfo": {
+                                "name": "cloud-keepalive-mcp",
+                                "version": "1.0.0",
+                            },
                         },
                     })
-                except Exception as e:
+                elif method == "notifications/initialized":
+                    log_debug("MCP client initialized notification received.")
+
+                elif method == "tools/list":
                     send_json_rpc_response({
                         "jsonrpc": "2.0",
                         "id": req_id,
-                        "error": {
-                            "code": -32000,
-                            "message": str(e),
+                        "result": {
+                            "tools": MCP_TOOLS
                         },
                     })
 
-            elif method == "ping":
-                send_json_rpc_response({"jsonrpc": "2.0", "id": req_id, "result": {}})
+                elif method == "tools/call":
+                    tool_name = params.get("name")
+                    arguments = params.get("arguments", {})
+                    try:
+                        output = handle_tool_call(tool_name, arguments)
+                        send_json_rpc_response({
+                            "jsonrpc": "2.0",
+                            "id": req_id,
+                            "result": {
+                                "content": [
+                                    {
+                                        "type": "text",
+                                        "text": json.dumps(output, indent=2),
+                                    }
+                                ]
+                            },
+                        })
+                    except Exception as e:
+                        send_json_rpc_response({
+                            "jsonrpc": "2.0",
+                            "id": req_id,
+                            "error": {
+                                "code": -32000,
+                                "message": str(e),
+                            },
+                        })
 
-            else:
-                if req_id is not None:
-                    send_json_rpc_response({
-                        "jsonrpc": "2.0",
-                        "id": req_id,
-                        "error": {"code": -32601, "message": f"Method {method} not found"},
-                    })
+                elif method == "ping":
+                    send_json_rpc_response({"jsonrpc": "2.0", "id": req_id, "result": {}})
 
-        except (KeyboardInterrupt, SystemExit):
-            break
-        except Exception as e:
-            log_debug(f"Unhandled error in stdio listener: {e}")
+                else:
+                    if req_id is not None:
+                        send_json_rpc_response({
+                            "jsonrpc": "2.0",
+                            "id": req_id,
+                            "error": {"code": -32601, "message": f"Method {method} not found"},
+                        })
+
+            except (KeyboardInterrupt, SystemExit):
+                break
+            except Exception as e:
+                log_debug(f"Unhandled error in stdio listener: {e}")
+    finally:
+        manager.inhibitor.release()
 
 
 def run_cli_mode(
@@ -841,7 +844,8 @@ def run_cli_mode(
             print("[CloudKeepAlive] PC idle-sleep prevention released. Normal power settings restored.")
 
 
-if __name__ == "__main__":
+def main_cli():
+    """Entry point for CLI and console script invocations."""
     import argparse
     parser = argparse.ArgumentParser(description="CloudKeepAlive - Universal Keep-Alive & Anti-Cold-Start Guard")
     parser.add_argument("target_url", nargs="?", help="URL to keep awake (optional)")
@@ -863,4 +867,8 @@ if __name__ == "__main__":
             interval_min=args.interval,
             allow_sleep=args.allow_sleep,
         )
+
+
+if __name__ == "__main__":
+    main_cli()
 

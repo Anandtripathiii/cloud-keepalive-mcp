@@ -5,12 +5,44 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "cloud-keepalive-mcp"
 version = "1.0.0"
-description = "Universal MCP Server to prevent cold starts and sleep timeouts on Render, Fly.io, Glitch, and cloud deployments."
+description = "Universal MCP server and CLI tool that keeps Render, Fly.io, Glitch, Koyeb, Railway, and Vercel apps awake without burning free-tier quotas."
 readme = "README.md"
 requires-python = ">=3.8"
 license = { text = "MIT" }
-authors = [{ name = "CloudKeepAlive Contributors" }]
-keywords = ["mcp", "model-context-protocol", "render", "keep-alive", "cold-starts", "flyio", "glitch"]
+authors = [{ name = "Anand Tripathi", email = "anandtripathiiiofficial@gmail.com" }]
+keywords = [
+  "mcp",
+  "model-context-protocol",
+  "render",
+  "keep-alive",
+  "cold-start",
+  "flyio",
+  "glitch",
+  "koyeb",
+  "railway",
+]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.8",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Topic :: Software Development",
+  "Topic :: Internet :: WWW/HTTP",
+]
+
+[project.urls]
+Homepage = "https://github.com/Anandtripathiii/cloud-keepalive-mcp"
+Repository = "https://github.com/Anandtripathiii/cloud-keepalive-mcp"
+Issues = "https://github.com/Anandtripathiii/cloud-keepalive-mcp/issues"
 
 [project.scripts]
 cloud-keepalive-mcp = "server:run_mcp_server"
+cloud-keepalive = "server:main_cli"
+
+[tool.setuptools]
+py-modules = ["server"]

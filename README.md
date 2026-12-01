@@ -1,88 +1,159 @@
-# 🛡️ CloudKeepAlive
+# 🛡️ CloudKeepAlive MCP
 
-> **Universal Anti-Cold-Start & Inbound Traffic Guard** for Render, Fly.io, Glitch, Koyeb, Railway, Vercel, and custom cloud deployments.
-> Never let your site sleep or take 60 seconds to cold-boot in front of judges, clients, or evaluators again.
+[![PyPI version](https://img.shields.io/pypi/v/cloud-keepalive-mcp?color=blue)](https://pypi.org/project/cloud-keepalive-mcp/)
+[![Total downloads](https://static.pepy.tech/badge/cloud-keepalive-mcp)](https://pepy.tech/project/cloud-keepalive-mcp)
+[![Monthly downloads](https://static.pepy.tech/badge/cloud-keepalive-mcp/month)](https://pepy.tech/project/cloud-keepalive-mcp)
+[![Weekly downloads](https://img.shields.io/pypi/dw/cloud-keepalive-mcp)](https://pypistats.org/packages/cloud-keepalive-mcp)
+[![Python](https://img.shields.io/pypi/pyversions/cloud-keepalive-mcp)](https://pypi.org/project/cloud-keepalive-mcp/)
+[![License](https://img.shields.io/github/license/Anandtripathiii/cloud-keepalive-mcp)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/Anandtripathiii/cloud-keepalive-mcp?style=social)](https://github.com/Anandtripathiii/cloud-keepalive-mcp)
 
-Works **as a 24/7 Cloud Pinger (even when your PC is OFF)**, **as an AI Agent MCP Server** (Cursor, Claude, Antigravity), **AND as a standalone CLI tool**!
+<!-- mcp-name: io.github.Anandtripathiii/cloud-keepalive-mcp -->
 
----
+> **Universal Anti-Cold-Start & Keep-Alive Guard** for **Render, Fly.io, Glitch, Koyeb, Railway, Vercel**, and custom cloud deployments — straight from your AI editor, terminal, or 24/7 in the cloud.
 
-## ⚡ Why Did Pings Stop When My PC Turned Off?
-
-Any script or terminal running on your laptop/PC only runs while your PC is powered on and awake.
-To keep your site awake **24/7 even when your PC is shut down**, run the pinger in the **cloud** (for free) using Option A or Option B below!
-
----
-
-## ☁️ Method 1: 100% Free 24/7 Cloud Mode (Runs When Your PC Is OFF)
-
-### Option A: GitHub Actions (1-Minute Setup, Zero New Accounts)
-
-This repository already includes [`.github/workflows/keep_alive.yml`](.github/workflows/keep_alive.yml), which pings your site every **5 minutes** directly from GitHub's servers (protecting against GitHub cron delays so 15-minute sleep limits like Render never trigger).
-
-1. **Fork or push** this repo to your GitHub account.
-2. Add your URL(s) in **either** way:
-   - **Easiest (`sites.txt`):** Open [`sites.txt`](sites.txt) on GitHub, paste your public site URL on a new line, and commit.
-   - **Private/Secret URLs:** Go to **Repo Settings $\rightarrow$ Secrets and variables $\rightarrow$ Actions $\rightarrow$ New repository secret**, name it `CLOUDKEEPALIVE_URLS`, and paste your URL(s) separated by spaces.
-3. Go to the **Actions** tab on GitHub $\rightarrow$ select **CloudKeepAlive 24/7 Pinger** $\rightarrow$ click **Enable workflow** (if prompted) and **Run workflow** once to test!
-
-> **Quota Note:** Public GitHub repositories get **unlimited** free GitHub Actions minutes. Private repositories get **2,000 free minutes/month** (if your repo is private, use Option B below so you never hit Actions limits).
-
-### Option B: Cloudflare Worker (Zero Cron Jitter, 100% Free)
-
-1. Create a free worker in the [Cloudflare Dashboard](https://dash.cloudflare.com/) and paste [`cloudflare-worker.js`](cloudflare-worker.js).
-2. Add your URL(s) in `DEFAULT_URLS` (or as an environment variable `TARGET_URLS`).
-3. Under **Settings $\rightarrow$ Triggers $\rightarrow$ Cron Triggers**, add `*/10 * * * *`.
-4. Runs 24/7 on Cloudflare's edge (100,000 free requests/day) even when your PC is off!
-
-### Option C: Cron-job.org / UptimeRobot (No Code Needed)
-
-1. Create a free account on [cron-job.org](https://cron-job.org) or [UptimeRobot](https://uptimerobot.com).
-2. Paste your Render/Fly/Glitch URL and set the interval to **10 minutes** (or **5 minutes** for Glitch).
+[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_MCP_Server-0098FF?style=for-the-badge&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=cloud-keepalive&config=%7B%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22cloud-keepalive-mcp%22%5D%7D)
+[![Install in VS Code Insiders](https://img.shields.io/badge/VS_Code_Insiders-Install_MCP_Server-24bfa5?style=for-the-badge&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=cloud-keepalive&config=%7B%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22cloud-keepalive-mcp%22%5D%7D&quality=insiders)
+[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=cloud-keepalive&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyJjbG91ZC1rZWVwYWxpdmUtbWNwIl19)
 
 ---
 
-## 💻 Method 2: Local Runner (While Your PC Is On — No AI Needed)
+## ⚡ One-Line Install (No Repo Clone Needed)
 
-Great for active coding sessions or live demos from your laptop with **automatic PC idle-sleep prevention** and quota shutoff:
+Prerequisite: [`uv`](https://docs.astral.sh/uv/) installed (`powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"` on Windows, or `curl -LsSf https://astral.sh/uv/install.sh | sh` on macOS/Linux).
 
-- **Auto Wake-Lock (Built-in):** While CloudKeepAlive is running, it automatically stops your computer (Windows, macOS, or Linux) from going to **idle sleep** so pings never pause if you step away — while still allowing your screen to dim or turn off! Once your session ends or you press `Ctrl+C`, normal sleep settings are restored automatically. (Pass `--allow-sleep` if you want to disable this.)
-
-#### Windows (Double-Click)
-1. Clone this repo:
-   ```bash
-   git clone https://github.com/Anandtripathiii/cloud-keepalive-mcp.git
-   cd cloud-keepalive-mcp
-   ```
-2. Double-click **`run.bat`**, enter your URL (or comma-separated URLs) and hours (e.g. `4`), and it protects your site for that session.
-
-#### Terminal Command (Mac, Linux, Windows)
-```bash
-python server.py https://my-backend.onrender.com --duration 4
-```
+* **Claude Code:**
+  ```bash
+  claude mcp add cloud-keepalive -- uvx cloud-keepalive-mcp
+  ```
+* **VS Code CLI:**
+  ```bash
+  code --add-mcp '{"name":"cloud-keepalive","command":"uvx","args":["cloud-keepalive-mcp"]}'
+  ```
+* **Run MCP Server directly via `uvx`:**
+  ```bash
+  uvx cloud-keepalive-mcp
+  ```
+* **Normal Python (`pip`):**
+  ```bash
+  pip install cloud-keepalive-mcp
+  ```
 
 ---
 
-## 🤖 Method 3: AI Assistant MCP Mode (Cursor, Claude, Antigravity)
+## ✨ Features & Tools
 
-Connects to **Google Antigravity, Cursor, Claude Desktop, and Windsurf** (works with GPT, Gemini, Claude, DeepSeek).
+- **`keepalive_watch`**: Keep any URL awake with automatic platform detection (10m for Render, 4m for Glitch, 8m for Fly.io), optional `duration_hours` quota protection, and automatic PC idle-sleep prevention (`prevent_pc_sleep`).
+- **`keepalive_status`**: Live status, HTTP codes, latency (ms), cold-start detections, and countdown timers.
+- **`keepalive_warmup`**: Immediately pre-warm one or all watched deployments before demos or testing.
+- **`keepalive_unwatch`**: Stop monitoring a deployment URL.
+- **`detect_platform`**: Inspect any URL to detect its hosting provider, sleep threshold, and recommended interval.
+- **`keepalive_cloud_config`**: Export ready-to-paste `sites.txt`, GitHub Secrets, and Cloudflare Worker configuration for 24/7 PC-off pinging.
 
-Add this to your AI's MCP configuration (`mcp_config.json`):
+---
 
+## 🔧 Configuration (Per AI Client)
+
+### VS Code (Copilot Agent Mode)
+`.vscode/mcp.json` (workspace) or Command Palette → **MCP: Add Server**:
 ```json
 {
-  "mcpServers": {
+  "servers": {
     "cloud-keepalive": {
-      "command": "python",
-      "args": ["path/to/cloud-keepalive-mcp/server.py"]
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["cloud-keepalive-mcp"]
     }
   }
 }
 ```
 
+### Cursor
+`~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (project):
+```json
+{
+  "mcpServers": {
+    "cloud-keepalive": {
+      "command": "uvx",
+      "args": ["cloud-keepalive-mcp"]
+    }
+  }
+}
+```
+
+### Claude Desktop
+`claude_desktop_config.json` (Settings → Developer → Edit Config):
+```json
+{
+  "mcpServers": {
+    "cloud-keepalive": {
+      "command": "uvx",
+      "args": ["cloud-keepalive-mcp"]
+    }
+  }
+}
+```
+
+### Google Antigravity / Windsurf
+`~/.gemini/config/mcp_config.json` (Antigravity) or `~/.codeium/windsurf/mcp_config.json` (Windsurf):
+```json
+{
+  "mcpServers": {
+    "cloud-keepalive": {
+      "command": "uvx",
+      "args": ["cloud-keepalive-mcp"]
+    }
+  }
+}
+```
+
+### Continue
+`.continue/mcpServers/cloudkeepalive.yaml`:
+```yaml
+name: CloudKeepAlive
+version: 1.0.0
+schema: v1
+
+mcpServers:
+  - name: CloudKeepAlive
+    command: uvx
+    args:
+      - cloud-keepalive-mcp
+```
+
 Then ask your AI in chat:
 - *"Keep my Render backend `https://my-api.onrender.com` awake for the next 3 hours."*
+- *"Pre-warm my deployment before I demo it."*
 - *"Generate my 24/7 cloud config so it stays awake when my PC is off."*
+
+---
+
+## 💻 Standalone Mode (No AI Needed)
+
+Don't use an AI assistant? Run CloudKeepAlive directly from your terminal or double-click `run.bat`:
+
+```bash
+pip install cloud-keepalive-mcp
+cloud-keepalive https://my-backend.onrender.com --duration 4
+```
+*(Or clone the repo and double-click `run.bat` on Windows, or run `python server.py https://my-backend.onrender.com --duration 0.5`.)*
+
+- **Auto PC Idle-Sleep Lock:** While running locally, CloudKeepAlive automatically prevents Windows, macOS, and Linux from entering **idle sleep** so pings never stop when you step away (your display can still dim/turn off). Pass `--allow-sleep` to disable.
+
+---
+
+## ☁️ 24/7 Cloud Mode (Runs Even When Your PC Is OFF)
+
+Local stdio/CLI mode stops if your PC shuts down or closes your editor. For **24/7 PC-off pinging**:
+
+### Option A: GitHub Actions (Included)
+1. Fork this repo.
+2. Add your URL(s) to [`sites.txt`](sites.txt) (or set GitHub Repo Secret `CLOUDKEEPALIVE_URLS`).
+3. Enable [`.github/workflows/keep_alive.yml`](.github/workflows/keep_alive.yml) in the **Actions** tab (pings every 5 minutes).
+
+### Option B: Cloudflare Worker (Zero Cron Jitter, Free)
+1. Paste [`cloudflare-worker.js`](cloudflare-worker.js) into a free Cloudflare Worker.
+2. Set `TARGET_URLS` (or `DEFAULT_URLS`) and add a Cron Trigger `*/10 * * * *`.
 
 ---
 
@@ -90,8 +161,21 @@ Then ask your AI in chat:
 
 | Platform | Idle Sleep Threshold | Cold-Start Delay | CloudKeepAlive Safe Ping |
 | :--- | :--- | :--- | :--- |
-| **Render** | **15 minutes** | **30s – 75s** | **Every 5–10 mins** |
+| **Render** | **15 minutes** | **30s – 75s** | **Every 10 mins** |
 | **Glitch** | **5 minutes** | **10s – 25s** | **Every 4 mins** |
 | **Fly.io** | **10 minutes** (Auto-stop) | **5s – 15s** | **Every 8 mins** |
 | **Koyeb** | **15 minutes** (Pause) | **20s – 40s** | **Every 10 mins** |
 | **Vercel** | Serverless Cold-Start | **1s – 5s** | **Every 5 mins** |
+
+---
+
+## ⚠️ Limitations & Responsible Use
+
+- **Local stdio / CLI mode:** Pings only run while your computer and editor/terminal are powered on (auto wake-lock prevents *idle* sleep, not manual shutdown or lid-close). Use **Cloud Mode** (GitHub Actions / Cloudflare Worker) for 24/7 uptime when your PC is off.
+- **Responsible use:** Only monitor your own or authorized deployments, and respect your hosting provider's monthly free-tier compute limits (e.g., Render's 750 free hours/month) using `--duration` / `duration_hours`.
+
+---
+
+## 📄 License
+
+[MIT](LICENSE)
