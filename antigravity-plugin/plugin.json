@@ -1,7 +1,7 @@
 {
   "name": "cloud-keepalive",
   "displayName": "CloudKeepAlive",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Keep Render, Fly.io, Glitch, Koyeb, Railway, and Vercel deployments awake with quota protection and PC idle-sleep prevention.",
   "author": {
     "name": "Anand Tripathi",
