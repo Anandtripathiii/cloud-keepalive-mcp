@@ -31,6 +31,12 @@
   <em>One-click buttons open VS Code, VS Code Insiders, or Cursor if installed. See <a href="vscode-extension/"><code>vscode-extension/</code></a> and <a href="antigravity-plugin/"><code>antigravity-plugin/</code></a> for packaged extensions.</em>
 </p>
 
+<p align="center">
+  <a href="https://glama.ai/mcp/servers/Anandtripathiii/cloud-keepalive-mcp">
+    <img src="https://glama.ai/mcp/servers/Anandtripathiii/cloud-keepalive-mcp/badge" width="340" alt="CloudKeepAlive MCP server on Glama" />
+  </a>
+</p>
+
 ---
 
 ## ⚡ One-Line Install (No Repo Clone Needed)
@@ -198,16 +204,6 @@ Local stdio/CLI mode stops if your PC shuts down or closes your editor. For **24
 
 - **Local stdio / CLI mode:** Pings only run while your computer and editor/terminal are powered on (auto wake-lock prevents *idle* sleep, not manual shutdown or lid-close). Use **Cloud Mode** (GitHub Actions / Cloudflare Worker) for 24/7 uptime when your PC is off.
 - **Responsible use:** Only monitor your own or authorized deployments, and respect your hosting provider's monthly free-tier compute limits (e.g., Render's 750 free hours/month) using `--duration` / `duration_hours`.
-
----
-
-## 🏆 Directory & Quality Audit
-
-<p align="left">
-  <a href="https://glama.ai/mcp/servers/Anandtripathiii/cloud-keepalive-mcp">
-    <img src="https://glama.ai/mcp/servers/Anandtripathiii/cloud-keepalive-mcp/badge" width="360" alt="CloudKeepAlive MCP server on Glama" />
-  </a>
-</p>
 
 ---
 
