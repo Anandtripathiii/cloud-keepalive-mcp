@@ -1,0 +1,35 @@
+# .github/workflows/keep_alive.yml
+# ==============================================================================
+# CloudKeepAlive: 100% Free 24/7 Cloud Pinger (Runs on GitHub Actions)
+# Perfect for developers who don't have paid AI or don't want to keep their PC on!
+# ==============================================================================
+
+name: CloudKeepAlive 24/7 Pinger
+
+on:
+  schedule:
+    # Runs every 10 minutes (cron in UTC)
+    - cron: '*/10 * * * *'
+  workflow_dispatch: # Allows manual trigger anytime from the Actions tab
+
+jobs:
+  keep-alive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping All Deployments
+        run: |
+          # Add your URL in GitHub Repo Secrets under CLOUDKEEPALIVE_URLS
+          # Or replace the default URL below:
+          URLS="${{ secrets.CLOUDKEEPALIVE_URLS || 'https://YOUR-APP.onrender.com' }}"
+
+          for URL in $URLS; do
+            echo "----------------------------------------"
+            echo "Sending keep-alive ping to: $URL"
+            HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" -m 90 "$URL" || echo "FAILED")
+            echo "Response Status: $HTTP_STATUS"
+            if [ "$HTTP_STATUS" != "FAILED" ]; then
+              echo "✓ Inbound traffic registered! Inactivity sleep timer reset."
+            else
+              echo "⚠ Ping timed out or failed, will retry next cycle."
+            fi
+          done

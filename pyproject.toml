@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cloud-keepalive-mcp"
+version = "1.0.0"
+description = "Universal MCP Server to prevent cold starts and sleep timeouts on Render, Fly.io, Glitch, and cloud deployments."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "CloudKeepAlive Contributors" }]
+keywords = ["mcp", "model-context-protocol", "render", "keep-alive", "cold-starts", "flyio", "glitch"]
+
+[project.scripts]
+cloud-keepalive-mcp = "server:run_mcp_server"
