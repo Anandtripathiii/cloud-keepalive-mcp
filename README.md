@@ -119,8 +119,12 @@ Prerequisite: [`uv`](https://docs.astral.sh/uv/) installed (`powershell -Executi
 ### Google Antigravity Plugin (`antigravity-plugin/`)
 Copy [`antigravity-plugin/`](antigravity-plugin/) into `~/.gemini/config/plugins/cloud-keepalive/` to bundle the MCP server, skill, logo, and starter prompts as a single toggleable plugin.
 
-### VS Code Extension (`vscode-extension/`)
-Install the `.vsix` extension from [`vscode-extension/`](vscode-extension/) (or build with `npx @vscode/vsce package` and run `code --install-extension cloud-keepalive-mcp-1.0.2.vsix`) to see **CloudKeepAlive MCP (by Anand Tripathi)** with its icon and README right inside VS Code's Extensions and MCP Servers list.
+### VS Code Marketplace Extension (`vscode-extension/`)
+Install directly from the **[Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=Anandtripathiii.cloud-keepalive-mcp)** (search `CloudKeepAlive MCP` in VS Code Extensions `Ctrl+Shift+X`), or run:
+```bash
+code --install-extension Anandtripathiii.cloud-keepalive-mcp
+```
+*(Or build locally from [`vscode-extension/`](vscode-extension/) using `npx @vscode/vsce package`.)*
 
 ### Continue
 `.continue/mcpServers/cloudkeepalive.yaml`:
