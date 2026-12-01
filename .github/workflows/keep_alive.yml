@@ -1,35 +1,65 @@
 # .github/workflows/keep_alive.yml
 # ==============================================================================
 # CloudKeepAlive: 100% Free 24/7 Cloud Pinger (Runs on GitHub Actions)
-# Perfect for developers who don't have paid AI or don't want to keep their PC on!
+# Keeps your deployments awake even when your PC is completely turned OFF!
 # ==============================================================================
 
 name: CloudKeepAlive 24/7 Pinger
 
 on:
   schedule:
-    # Runs every 10 minutes (cron in UTC)
-    - cron: '*/10 * * * *'
+    # Runs every 5 minutes to protect against GitHub cron queue delays
+    # so 15-minute sleep timers (like Render) never expire.
+    - cron: '*/5 * * * *'
   workflow_dispatch: # Allows manual trigger anytime from the Actions tab
 
 jobs:
   keep-alive:
     runs-on: ubuntu-latest
     steps:
-      - name: Ping All Deployments
-        run: |
-          # Add your URL in GitHub Repo Secrets under CLOUDKEEPALIVE_URLS
-          # Or replace the default URL below:
-          URLS="${{ secrets.CLOUDKEEPALIVE_URLS || 'https://YOUR-APP.onrender.com' }}"
+      - name: Checkout repository (to read sites.txt if present)
+        uses: actions/checkout@v4
 
-          for URL in $URLS; do
+      - name: Ping All Configured Deployments
+        env:
+          SECRET_URLS: ${{ secrets.CLOUDKEEPALIVE_URLS }}
+          VAR_URLS: ${{ vars.CLOUDKEEPALIVE_URLS }}
+        run: |
+          URLS=""
+
+          # 1. Read from GitHub Secret or Variable (space/newline/comma separated)
+          if [ -n "$SECRET_URLS" ]; then
+            URLS="$URLS $SECRET_URLS"
+          fi
+          if [ -n "$VAR_URLS" ]; then
+            URLS="$URLS $VAR_URLS"
+          fi
+
+          # 2. Read from sites.txt (ignoring empty lines and # comments)
+          if [ -f "sites.txt" ]; then
+            FILE_URLS=$(grep -vE '^\s*#|^\s*$' sites.txt || true)
+            if [ -n "$FILE_URLS" ]; then
+              URLS="$URLS $FILE_URLS"
+            fi
+          fi
+
+          # Normalize commas/newlines to spaces and deduplicate
+          CLEAN_URLS=$(echo "$URLS" | tr ',' ' ' | tr '\r\n' ' ' | xargs -n1 | sort -u)
+
+          if [ -z "$CLEAN_URLS" ]; then
+            echo "No URLs configured yet."
+            echo "Add your URL(s) to sites.txt OR set GitHub Secret/Variable CLOUDKEEPALIVE_URLS."
+            exit 0
+          fi
+
+          for URL in $CLEAN_URLS; do
             echo "----------------------------------------"
             echo "Sending keep-alive ping to: $URL"
-            HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" -m 90 "$URL" || echo "FAILED")
+            HTTP_STATUS=$(curl -s -L -o /dev/null -w "%{http_code}" --max-time 90 "$URL" || echo "FAILED")
             echo "Response Status: $HTTP_STATUS"
-            if [ "$HTTP_STATUS" != "FAILED" ]; then
-              echo "✓ Inbound traffic registered! Inactivity sleep timer reset."
+            if [ "$HTTP_STATUS" != "FAILED" ] && [ "$HTTP_STATUS" != "000" ]; then
+              echo "OK: Inbound traffic registered! Sleep timer reset."
             else
-              echo "⚠ Ping timed out or failed, will retry next cycle."
+              echo "WARN: Ping timed out or failed, will retry next cycle."
             fi
           done

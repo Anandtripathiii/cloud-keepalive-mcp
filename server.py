@@ -415,6 +415,20 @@ MCP_TOOLS = [
             "required": ["url"],
         },
     },
+    {
+        "name": "keepalive_cloud_config",
+        "description": "Generate ready-to-use 24/7 cloud configuration (GitHub Actions sites.txt, Repo Secret, and Cloudflare Worker snippet) so deployments stay awake even when the user's PC is turned off.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "urls": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Optional list of URLs to include. Defaults to all currently watched URLs.",
+                },
+            },
+        },
+    },
 ]
 
 
@@ -472,6 +486,19 @@ def handle_tool_call(tool_name: str, arguments: dict) -> dict:
         if removed:
             return {"message": f"Removed keep-alive watch for {url}."}
         return {"error": f"URL {url} was not found in the watched list."}
+
+    elif tool_name == "keepalive_cloud_config":
+        urls = arguments.get("urls") or [s["url"] for s in manager.get_all_status()]
+        normalized = [u if u.startswith(("http://", "https://")) else f"https://{u}" for u in urls if u]
+        if not normalized:
+            normalized = ["https://your-app.onrender.com"]
+        return {
+            "note": "Local terminal/MCP processes stop when your PC turns off. Use any of these cloud options for 24/7 PC-off pinging.",
+            "github_actions_sites_txt": "\n".join(normalized),
+            "github_secret_CLOUDKEEPALIVE_URLS": " ".join(normalized),
+            "cloudflare_worker_DEFAULT_URLS": normalized,
+            "cron_schedule_recommended": "*/5 * * * * (GitHub Actions) or */10 * * * * (Cloudflare Worker / cron-job.org)",
+        }
 
     else:
         raise ValueError(f"Unknown tool: {tool_name}")
@@ -653,14 +680,15 @@ def run_cli_mode(urls: list = None, duration_hours: float = None, interval_min: 
                 else:
                     print(f"⚠ FAILED (Reason: {res['error']}) - Will retry next cycle")
 
-            # Calculate sleep seconds until next ping
-            sleep_sec = (interval_min or 10) * 60
+            # Calculate sleep seconds until next ping using the tightest platform interval
+            sleep_min = interval_min or min(detect_platform_info(u)["recommended_interval_min"] for u in urls)
+            sleep_sec = sleep_min * 60
             if expires_at:
                 remaining = max(0, int(expires_at - time.time()))
                 mins_left = round(remaining / 60, 1)
-                print(f"  Next ping in {int(sleep_sec/60)}m (Time remaining in session: {mins_left}m). Press Ctrl+C to stop.\n")
+                print(f"  Next ping in {sleep_min}m (Time remaining in session: {mins_left}m). Press Ctrl+C to stop.\n")
             else:
-                print(f"  Next ping in {int(sleep_sec/60)}m. Press Ctrl+C to stop.\n")
+                print(f"  Next ping in {sleep_min}m. Press Ctrl+C to stop.\n")
 
             time.sleep(sleep_sec)
 

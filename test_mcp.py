@@ -56,6 +56,7 @@ def main():
         assert "keepalive_status" in tool_names
         assert "keepalive_warmup" in tool_names
         assert "keepalive_unwatch" in tool_names
+        assert "keepalive_cloud_config" in tool_names
         print(f"  ✓ tools/list registered all {len(tools)} universal MCP tools.")
 
         # 3. Test detect_platform tool call
@@ -86,6 +87,21 @@ def main():
         })
         text = status_res["result"]["content"][0]["text"]
         print("  ✓ keepalive_status executed cleanly.")
+
+        # 5. Test keepalive_cloud_config
+        cloud_res = send_recv({
+            "jsonrpc": "2.0",
+            "id": 5,
+            "method": "tools/call",
+            "params": {
+                "name": "keepalive_cloud_config",
+                "arguments": {"urls": ["https://my-app.onrender.com"]}
+            }
+        })
+        cloud_data = json.loads(cloud_res["result"]["content"][0]["text"])
+        assert "https://my-app.onrender.com" in cloud_data["github_actions_sites_txt"]
+        assert "https://my-app.onrender.com" in cloud_data["cloudflare_worker_DEFAULT_URLS"]
+        print("  ✓ keepalive_cloud_config generated 24/7 cloud config.")
 
     finally:
         proc.terminate()

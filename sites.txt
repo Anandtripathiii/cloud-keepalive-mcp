@@ -1,0 +1,7 @@
+# CloudKeepAlive 24/7 URLs (used automatically by GitHub Actions when your PC is OFF)
+# Add one public URL per line (remove the # to activate).
+# Note: If your URL is private/secret, use GitHub Repo Secrets (CLOUDKEEPALIVE_URLS) instead of this file.
+
+# https://your-render-app.onrender.com
+# https://your-glitch-app.glitch.me
+# https://your-fly-app.fly.dev
