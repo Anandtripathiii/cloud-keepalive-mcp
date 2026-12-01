@@ -15,6 +15,10 @@ import sys
 import json
 import time
 import uuid
+import atexit
+import ctypes
+import shutil
+import subprocess
 import threading
 import urllib.request
 import urllib.error
@@ -155,6 +159,93 @@ def execute_http_ping(url: str, timeout: int = 90) -> dict:
     return result
 
 
+class SleepInhibitor:
+    """Prevents the host PC from entering idle sleep while keep-alive watches are active.
+
+    Allows the display/monitor to turn off normally; only blocks system idle sleep
+    so background keep-alive pings continue uninterrupted.
+    """
+
+    ES_CONTINUOUS = 0x80000000
+    ES_SYSTEM_REQUIRED = 0x00000001
+
+    def __init__(self):
+        self.active = False
+        self._proc = None
+
+    def acquire(self) -> bool:
+        if self.active:
+            return True
+        try:
+            if sys.platform == "win32":
+                res = ctypes.windll.kernel32.SetThreadExecutionState(
+                    self.ES_CONTINUOUS | self.ES_SYSTEM_REQUIRED
+                )
+                if res != 0:
+                    self.active = True
+                    return True
+            elif sys.platform == "darwin":
+                if shutil.which("caffeinate"):
+                    self._proc = subprocess.Popen(
+                        ["caffeinate", "-i", "-w", str(os.getpid())],
+                        stdout=subprocess.DEVNULL,
+                        stderr=subprocess.DEVNULL,
+                    )
+                    self.active = True
+                    return True
+            elif sys.platform.startswith("linux"):
+                if shutil.which("systemd-inhibit"):
+                    self._proc = subprocess.Popen(
+                        [
+                            "systemd-inhibit",
+                            "--what=idle",
+                            "--who=CloudKeepAlive",
+                            "--why=Keeping cloud deployments awake",
+                            "--mode=block",
+                            "cat",
+                        ],
+                        stdin=subprocess.PIPE,
+                        stdout=subprocess.DEVNULL,
+                        stderr=subprocess.DEVNULL,
+                    )
+                    self.active = True
+                    return True
+        except Exception as e:
+            log_debug(f"Could not acquire PC idle-sleep lock: {e}")
+        return False
+
+    def release(self):
+        if not self.active:
+            return
+        try:
+            if sys.platform == "win32":
+                ctypes.windll.kernel32.SetThreadExecutionState(self.ES_CONTINUOUS)
+            elif self._proc is not None:
+                if self._proc.stdin:
+                    try:
+                        self._proc.stdin.close()
+                    except Exception:
+                        pass
+                self._proc.terminate()
+                try:
+                    self._proc.wait(timeout=2)
+                except Exception:
+                    self._proc.kill()
+                self._proc = None
+        except Exception as e:
+            log_debug(f"Error releasing PC idle-sleep lock: {e}")
+        finally:
+            self.active = False
+
+    def sync(self, should_be_active: bool):
+        if should_be_active and not self.active:
+            if self.acquire():
+                log_debug("PC idle-sleep prevention ENABLED while watches are active.")
+        elif not should_be_active and self.active:
+            self.release()
+            log_debug("PC idle-sleep prevention RELEASED (no active watches).")
+
+
 class KeepAliveManager:
     """Manages active watches and periodic ping worker thread."""
 
@@ -162,6 +253,8 @@ class KeepAliveManager:
         self.filepath = filepath
         self.lock = threading.Lock()
         self.sites = self._load()
+        self.inhibitor = SleepInhibitor()
+        atexit.register(self.inhibitor.release)
         self.running = True
         self.worker_thread = threading.Thread(target=self._run_loop, daemon=True)
         self.worker_thread.start()
@@ -183,7 +276,14 @@ class KeepAliveManager:
             except Exception as e:
                 log_debug(f"Failed to save storage: {e}")
 
-    def add_watch(self, url: str, interval_min: int = None, label: str = None, duration_hours: float = None) -> dict:
+    def add_watch(
+        self,
+        url: str,
+        interval_min: int = None,
+        label: str = None,
+        duration_hours: float = None,
+        prevent_pc_sleep: bool = True,
+    ) -> dict:
         if not url.startswith(("http://", "https://")):
             url = "https://" + url
 
@@ -200,6 +300,7 @@ class KeepAliveManager:
                 "interval_min": interval,
                 "duration_hours": duration_hours,
                 "expires_at": expires_at,
+                "prevent_pc_sleep": bool(prevent_pc_sleep),
                 "next_ping": time.time(),
                 "last_ping": None,
                 "last_status": None,
@@ -285,55 +386,65 @@ class KeepAliveManager:
         return results
 
     def _run_loop(self):
-        while self.running:
-            try:
-                now = time.time()
-                to_ping = []
-                expired = []
-                with self.lock:
-                    for url, site in self.sites.items():
-                        # Check quota duration expiration
-                        exp = site.get("expires_at")
-                        if exp and now >= exp:
-                            expired.append(url)
-                            continue
-
-                        if now >= site.get("next_ping", 0):
-                            to_ping.append((url, site["interval_min"]))
-
-                # Auto-remove expired watches to save quota
-                for exp_url in expired:
-                    log_debug(f"Quota protection: Watch expired for {exp_url}. Stopping keep-alive.")
-                    self.remove_watch(exp_url)
-
-                for url, interval_min in to_ping:
-                    # Update next ping immediately
+        try:
+            while self.running:
+                try:
+                    now = time.time()
+                    to_ping = []
+                    expired = []
+                    should_prevent_sleep = False
                     with self.lock:
-                        if url in self.sites:
-                            self.sites[url]["next_ping"] = time.time() + (interval_min * 60)
+                        for url, site in self.sites.items():
+                            # Check quota duration expiration
+                            exp = site.get("expires_at")
+                            if exp and now >= exp:
+                                expired.append(url)
+                                continue
 
-                    # Execute ping in background thread
-                    def _do_ping(target_url, int_min):
-                        res = execute_http_ping(target_url)
-                        log_debug(f"Keep-Alive ping to {target_url} -> Status: {res['status']}, Latency: {res['latency_ms']}ms")
+                            if site.get("prevent_pc_sleep", True):
+                                should_prevent_sleep = True
+
+                            if now >= site.get("next_ping", 0):
+                                to_ping.append((url, site["interval_min"]))
+
+                    # Sync OS idle-sleep prevention on this worker thread
+                    self.inhibitor.sync(should_prevent_sleep)
+
+                    # Auto-remove expired watches to save quota
+                    for exp_url in expired:
+                        log_debug(f"Quota protection: Watch expired for {exp_url}. Stopping keep-alive.")
+                        self.remove_watch(exp_url)
+
+                    for url, interval_min in to_ping:
+                        # Update next ping immediately
                         with self.lock:
-                            if target_url in self.sites:
-                                s = self.sites[target_url]
-                                s["last_ping"] = res["timestamp"]
-                                s["last_status"] = res["status"]
-                                s["last_latency_ms"] = res["latency_ms"]
-                                s["state"] = "awake" if res["success"] else "down"
-                                s["next_ping"] = time.time() + (int_min * 60)
-                                if res["cold_start_detected"]:
-                                    s["cold_starts_prevented"] += 1
-                        self._save()
+                            if url in self.sites:
+                                self.sites[url]["next_ping"] = time.time() + (interval_min * 60)
 
-                    threading.Thread(target=_do_ping, args=(url, interval_min), daemon=True).start()
+                        # Execute ping in background thread
+                        def _do_ping(target_url, int_min):
+                            res = execute_http_ping(target_url)
+                            log_debug(f"Keep-Alive ping to {target_url} -> Status: {res['status']}, Latency: {res['latency_ms']}ms")
+                            with self.lock:
+                                if target_url in self.sites:
+                                    s = self.sites[target_url]
+                                    s["last_ping"] = res["timestamp"]
+                                    s["last_status"] = res["status"]
+                                    s["last_latency_ms"] = res["latency_ms"]
+                                    s["state"] = "awake" if res["success"] else "down"
+                                    s["next_ping"] = time.time() + (int_min * 60)
+                                    if res["cold_start_detected"]:
+                                        s["cold_starts_prevented"] += 1
+                            self._save()
 
-            except Exception as e:
-                log_debug(f"Loop error: {e}")
+                        threading.Thread(target=_do_ping, args=(url, interval_min), daemon=True).start()
 
-            time.sleep(1)
+                except Exception as e:
+                    log_debug(f"Loop error: {e}")
+
+                time.sleep(1)
+        finally:
+            self.inhibitor.release()
 
 
 manager = KeepAliveManager(STORAGE_FILE)
@@ -361,6 +472,10 @@ MCP_TOOLS = [
                 "label": {
                     "type": "string",
                     "description": "Optional friendly name for this deployment (e.g. 'Backend API', 'Personal Portfolio').",
+                },
+                "prevent_pc_sleep": {
+                    "type": "boolean",
+                    "description": "Prevent the host computer from going into idle sleep while watching this site (default: true). Screen/display can still turn off normally.",
                 },
             },
             "required": ["url"],
@@ -448,7 +563,14 @@ def handle_tool_call(tool_name: str, arguments: dict) -> dict:
         interval = arguments.get("interval_minutes")
         duration = arguments.get("duration_hours")
         label = arguments.get("label")
-        watch_info = manager.add_watch(url, interval_min=interval, label=label, duration_hours=duration)
+        prevent_pc_sleep = arguments.get("prevent_pc_sleep", True)
+        watch_info = manager.add_watch(
+            url,
+            interval_min=interval,
+            label=label,
+            duration_hours=duration,
+            prevent_pc_sleep=prevent_pc_sleep,
+        )
         init = watch_info["initial_ping"]
         status_msg = f"HTTP {init['status']}" if init["status"] else "Failed"
         cold_msg = " [Cold start detected on first ping - now warm!]" if init["cold_start_detected"] else ""
@@ -456,6 +578,7 @@ def handle_tool_call(tool_name: str, arguments: dict) -> dict:
             "message": f"Successfully activated keep-alive watch for {watch_info['label']} ({watch_info['url']}) {watch_info['duration']}.",
             "platform": watch_info["platform"],
             "ping_interval": f"Every {watch_info['interval_min']} minutes",
+            "pc_idle_sleep_prevented": bool(prevent_pc_sleep),
             "initial_warmup": f"{status_msg} (Latency: {init['latency_ms']}ms){cold_msg}",
             "status": "AWAKE & GUARDED",
         }
@@ -465,10 +588,12 @@ def handle_tool_call(tool_name: str, arguments: dict) -> dict:
         if not statuses:
             return {
                 "watched_deployments_count": 0,
+                "pc_idle_sleep_prevented": manager.inhibitor.active,
                 "message": "No deployments are currently being watched. Use keepalive_watch to add one.",
             }
         return {
             "watched_deployments_count": len(statuses),
+            "pc_idle_sleep_prevented": manager.inhibitor.active,
             "deployments": statuses,
         }
 
@@ -610,7 +735,12 @@ def run_mcp_server():
             log_debug(f"Unhandled error in stdio listener: {e}")
 
 
-def run_cli_mode(urls: list = None, duration_hours: float = None, interval_min: int = None):
+def run_cli_mode(
+    urls: list = None,
+    duration_hours: float = None,
+    interval_min: int = None,
+    allow_sleep: bool = False,
+):
     """Standalone CLI runner for humans using free tools or without AI."""
     print("\n" + "=" * 65)
     print(" 🛡️  CLOUDKEEPALIVE — Standalone Keep-Alive & Anti-Cold-Start Guard")
@@ -623,7 +753,7 @@ def run_cli_mode(urls: list = None, duration_hours: float = None, interval_min: 
             if not raw_url:
                 print("Error: URL cannot be empty.")
                 return
-            urls = [raw_url]
+            urls = [u.strip() for u in raw_url.split(",") if u.strip()]
         except (KeyboardInterrupt, EOFError):
             print("\nExiting.")
             return
@@ -640,6 +770,9 @@ def run_cli_mode(urls: list = None, duration_hours: float = None, interval_min: 
         except (ValueError, KeyboardInterrupt, EOFError):
             duration_hours = 4.0
 
+    inhibitor = SleepInhibitor()
+    wake_locked = False if allow_sleep else inhibitor.acquire()
+
     print("\n" + "-" * 65)
     for url in urls:
         plat = detect_platform_info(url)
@@ -649,6 +782,12 @@ def run_cli_mode(urls: list = None, duration_hours: float = None, interval_min: 
         print(f" Platform : {plat['name']} (Idle sleep threshold: {plat['idle_sleep_min']}m)")
         print(f" Interval : Every {int_m} minutes")
         print(f" Duration : {dur_str} (Quota Protection Active)")
+    if wake_locked:
+        print(" PC Sleep : Prevented while running (display can still dim/turn off)")
+    elif allow_sleep:
+        print(" PC Sleep : Allowed (--allow-sleep enabled)")
+    else:
+        print(" PC Sleep : OS wake-lock unavailable on this platform")
     print("-" * 65 + "\n")
 
     start_time = time.time()
@@ -668,8 +807,6 @@ def run_cli_mode(urls: list = None, duration_hours: float = None, interval_min: 
             ping_count += 1
             print(f"[{datetime.now().strftime('%H:%M:%S')}] Keep-Alive Ping #{ping_count}")
             for url in urls:
-                plat = detect_platform_info(url)
-                int_m = interval_min or plat["recommended_interval_min"]
                 print(f"  -> Pinging {url} ... ", end="", flush=True)
                 res = execute_http_ping(url)
                 if res["success"]:
@@ -685,15 +822,23 @@ def run_cli_mode(urls: list = None, duration_hours: float = None, interval_min: 
             sleep_sec = sleep_min * 60
             if expires_at:
                 remaining = max(0, int(expires_at - time.time()))
+                if remaining == 0:
+                    continue
+                wait_sec = min(sleep_sec, remaining)
                 mins_left = round(remaining / 60, 1)
-                print(f"  Next ping in {sleep_min}m (Time remaining in session: {mins_left}m). Press Ctrl+C to stop.\n")
+                print(f"  Next ping in {round(wait_sec / 60, 1)}m (Time remaining in session: {mins_left}m). Press Ctrl+C to stop.\n")
             else:
+                wait_sec = sleep_sec
                 print(f"  Next ping in {sleep_min}m. Press Ctrl+C to stop.\n")
 
-            time.sleep(sleep_sec)
+            time.sleep(wait_sec)
 
     except KeyboardInterrupt:
         print("\n\n[CloudKeepAlive] Stopped by user. Your deployment was kept awake. Goodbye!")
+    finally:
+        inhibitor.release()
+        if wake_locked:
+            print("[CloudKeepAlive] PC idle-sleep prevention released. Normal power settings restored.")
 
 
 if __name__ == "__main__":
@@ -703,6 +848,7 @@ if __name__ == "__main__":
     parser.add_argument("--mcp", action="store_true", help="Force MCP JSON-RPC stdio mode")
     parser.add_argument("--duration", "-d", type=float, help="Duration in hours to keep awake")
     parser.add_argument("--interval", "-i", type=int, help="Ping interval in minutes")
+    parser.add_argument("--allow-sleep", action="store_true", help="Do not prevent the PC from sleeping when idle")
     args = parser.parse_args()
 
     # Determine mode:
@@ -710,6 +856,11 @@ if __name__ == "__main__":
     if args.mcp or (not sys.stdin.isatty() and not args.target_url):
         run_mcp_server()
     else:
-        urls = [args.target_url] if args.target_url else None
-        run_cli_mode(urls=urls, duration_hours=args.duration, interval_min=args.interval)
+        urls = [u.strip() for u in args.target_url.split(",") if u.strip()] if args.target_url else None
+        run_cli_mode(
+            urls=urls,
+            duration_hours=args.duration,
+            interval_min=args.interval,
+            allow_sleep=args.allow_sleep,
+        )
 

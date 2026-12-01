@@ -44,7 +44,9 @@ This repository already includes [`.github/workflows/keep_alive.yml`](.github/wo
 
 ## 💻 Method 2: Local Runner (While Your PC Is On — No AI Needed)
 
-Great for active coding sessions or live demos from your laptop with automatic quota shutoff:
+Great for active coding sessions or live demos from your laptop with **automatic PC idle-sleep prevention** and quota shutoff:
+
+- **Auto Wake-Lock (Built-in):** While CloudKeepAlive is running, it automatically stops your computer (Windows, macOS, or Linux) from going to **idle sleep** so pings never pause if you step away — while still allowing your screen to dim or turn off! Once your session ends or you press `Ctrl+C`, normal sleep settings are restored automatically. (Pass `--allow-sleep` if you want to disable this.)
 
 #### Windows (Double-Click)
 1. Clone this repo:
@@ -52,7 +54,7 @@ Great for active coding sessions or live demos from your laptop with automatic q
    git clone https://github.com/Anandtripathiii/cloud-keepalive-mcp.git
    cd cloud-keepalive-mcp
    ```
-2. Double-click **`run.bat`**, enter your URL and hours (e.g. `4`), and it protects your site for that session.
+2. Double-click **`run.bat`**, enter your URL (or comma-separated URLs) and hours (e.g. `4`), and it protects your site for that session.
 
 #### Terminal Command (Mac, Linux, Windows)
 ```bash

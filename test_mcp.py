@@ -103,6 +103,23 @@ def main():
         assert "https://my-app.onrender.com" in cloud_data["cloudflare_worker_DEFAULT_URLS"]
         print("  ✓ keepalive_cloud_config generated 24/7 cloud config.")
 
+        # 6. Verify SleepInhibitor acquire/release lifecycle
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            "cloud_keepalive_server",
+            "C:/Users/Asus/.gemini/antigravity/scratch/cloud-keepalive-mcp/server.py",
+        )
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        inhibitor = mod.SleepInhibitor()
+        acquired = inhibitor.acquire()
+        if sys.platform == "win32":
+            assert acquired is True
+            assert inhibitor.active is True
+        inhibitor.release()
+        assert inhibitor.active is False
+        print("  ✓ SleepInhibitor acquire/release lifecycle passed.")
+
     finally:
         proc.terminate()
         proc.wait(timeout=3)
