@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Anandtripathiii/cloud-keepalive-mcp",
+  "description": "Keep Render, Fly.io, Glitch, Koyeb & Railway apps awake with quota protection.",
+  "repository": {
+    "url": "https://github.com/Anandtripathiii/cloud-keepalive-mcp",
+    "source": "github",
+    "id": "1479576375"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "cloud-keepalive-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
