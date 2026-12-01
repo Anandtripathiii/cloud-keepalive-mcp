@@ -21,9 +21,9 @@
 <!-- mcp-name: io.github.Anandtripathiii/cloud-keepalive-mcp -->
 
 <p align="center">
-  <a href="https://marketplace.visualstudio.com/items?itemName=Anandtripathiii.cloud-keepalive-mcp"><img src="https://img.shields.io/badge/VS_Code_Marketplace-Install_Extension-C23B2E?style=for-the-badge&logo=visualstudiocode&logoColor=white" height="28" alt="VS Code Marketplace" /></a>
-  <a href="https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%7B%22name%22%3A%22cloud-keepalive%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22cloud-keepalive-mcp%22%5D%7D"><img src="https://img.shields.io/badge/VS_Code-Install_MCP-0098FF?style=for-the-badge&logo=visualstudiocode&logoColor=white" height="28" alt="Install in VS Code" /></a>
-  <a href="https://insiders.vscode.dev/redirect?url=vscode-insiders%3Amcp%2Finstall%3F%7B%22name%22%3A%22cloud-keepalive%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22cloud-keepalive-mcp%22%5D%7D"><img src="https://img.shields.io/badge/VS_Code_Insiders-Install_MCP-24bfa5?style=for-the-badge&logo=visualstudiocode&logoColor=white" height="28" alt="Install in VS Code Insiders" /></a>
+  <a href="https://marketplace.visualstudio.com/items?itemName=Anandtripathiii.cloud-keepalive-mcp"><img src="https://img.shields.io/badge/VS_Code_Marketplace-View_Listing-C23B2E?style=for-the-badge&logo=visualstudiocode&logoColor=white" height="28" alt="VS Code Marketplace" /></a>
+  <a href="https://vscode.dev/redirect?url=vscode%3Aextension%2FAnandtripathiii.cloud-keepalive-mcp"><img src="https://img.shields.io/badge/VS_Code-Install_Extension-0098FF?style=for-the-badge&logo=visualstudiocode&logoColor=white" height="28" alt="Install in VS Code" /></a>
+  <a href="https://insiders.vscode.dev/redirect?url=vscode-insiders%3Aextension%2FAnandtripathiii.cloud-keepalive-mcp"><img src="https://img.shields.io/badge/VS_Code_Insiders-Install_Extension-24bfa5?style=for-the-badge&logo=visualstudiocode&logoColor=white" height="28" alt="Install in VS Code Insiders" /></a>
   <a href="https://cursor.com/install-mcp?name=cloud-keepalive&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyJjbG91ZC1rZWVwYWxpdmUtbWNwIl19"><img src="https://cursor.com/deeplink/mcp-install-dark.svg" height="28" alt="Add to Cursor" /></a>
 </p>
 
