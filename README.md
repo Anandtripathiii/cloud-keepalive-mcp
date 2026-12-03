@@ -11,9 +11,10 @@
 
 <p align="center">
   <a href="https://pypi.org/project/cloud-keepalive-mcp/"><img src="https://img.shields.io/pypi/v/cloud-keepalive-mcp?color=blue&cacheSeconds=300" alt="PyPI version" /></a>
-  <a href="https://pepy.tech/project/cloud-keepalive-mcp"><img src="https://img.shields.io/badge/PyPI_Downloads-pepy.tech-007ec6?logo=pypi&logoColor=white" alt="PyPI Stats" /></a>
+  <a href="https://pepy.tech/project/cloud-keepalive-mcp"><img src="https://static.pepy.tech/badge/cloud-keepalive-mcp" alt="Total PyPI downloads" /></a>
   <a href="https://pypi.org/project/cloud-keepalive-mcp/"><img src="https://img.shields.io/pypi/pyversions/cloud-keepalive-mcp?cacheSeconds=300" alt="Python" /></a>
   <a href="https://glama.ai/mcp/servers/Anandtripathiii/cloud-keepalive-mcp"><img src="https://img.shields.io/badge/Glama_MCP-A_Quality-10b981" alt="Glama MCP" /></a>
+  <a href="https://mcprush.com/to/cloudkeepalive-mcp-by-anand-tripathi?ref=badge"><img src="https://img.shields.io/badge/MCPRush-A_Security-84cc16" alt="MCPRush Security" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/Anandtripathiii/cloud-keepalive-mcp" alt="License" /></a>
   <a href="https://github.com/Anandtripathiii/cloud-keepalive-mcp"><img src="https://img.shields.io/github/stars/Anandtripathiii/cloud-keepalive-mcp?style=social" alt="GitHub stars" /></a>
 </p>
@@ -34,6 +35,9 @@
 <p align="center">
   <a href="https://glama.ai/mcp/servers/Anandtripathiii/cloud-keepalive-mcp">
     <img src="https://glama.ai/mcp/servers/Anandtripathiii/cloud-keepalive-mcp/badge" width="340" alt="CloudKeepAlive MCP server on Glama" />
+  </a>
+  <a href="https://mcprush.com/to/cloudkeepalive-mcp-by-anand-tripathi?ref=badge">
+    <img src="https://mcprush.com/badge/cloudkeepalive-mcp-by-anand-tripathi/card.svg" width="340" alt="CloudKeepAlive MCP by Anand Tripathi MCP server" />
   </a>
 </p>
 
