@@ -4,33 +4,47 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="ZNg-WGo5MpgOCdqNLAApXDWJPFhiWm5oJrT874OQEzM" />
-  <title>CloudKeepAlive MCP — Prevent Render, Fly.io &amp; Glitch 15-Min Cold Starts</title>
-  <meta name="description" content="Free universal MCP server, VS Code extension, and CLI tool by Anand Tripathi that prevents 15-minute idle spin-downs and cold starts on Render, Fly.io, Glitch, Koyeb, Railway, and Vercel while protecting your free-tier compute quota." />
-  <meta name="keywords" content="Render keep alive, prevent Render 15 minute sleep, Render cold start fix, MCP server keep alive, cloud-keepalive-mcp, Fly.io keep alive, Glitch keep alive, Koyeb keep alive, VS Code MCP extension, Anand Tripathi" />
+  <title>CloudKeepAlive MCP — Stop Render &amp; Fly.io Cold Starts</title>
+  <meta name="description" content="Prevent 15-minute sleep &amp; cold starts on Render, Fly.io, Glitch &amp; Railway. Free MCP server, VS Code extension &amp; CLI guard with quota protection." />
+  <meta name="keywords" content="Render keep alive, prevent Render 15 minute sleep, Render cold start fix, MCP server keep alive, cloud-keepalive-mcp, Fly.io keep alive, Glitch keep alive, Koyeb keep alive, Railway keep alive, VS Code MCP extension, Anand Tripathi" />
   <meta name="author" content="Anand Tripathi" />
-  <meta name="robots" content="index, follow" />
+  <meta name="application-name" content="CloudKeepAlive MCP" />
+  <meta name="theme-color" content="#111110" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="canonical" href="https://anandtripathiii.github.io/cloud-keepalive-mcp/" />
-  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://anandtripathiii.github.io/cloud-keepalive-mcp/sitemap-main.xml" />
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/icon.png" />
+  <link rel="apple-touch-icon" href="assets/icon.png" />
 
   <!-- Open Graph / Social Previews -->
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://anandtripathiii.github.io/cloud-keepalive-mcp/" />
   <meta property="og:title" content="CloudKeepAlive MCP — Stop Render &amp; Free-Tier Cold Starts" />
-  <meta property="og:description" content="Keep Render, Fly.io, Glitch, Koyeb, Railway &amp; Vercel deployments awake with automatic quota protection and PC idle-sleep lock. Available on VS Code Marketplace, PyPI, and Official MCP Registry." />
+  <meta property="og:description" content="Prevent 15-minute sleep &amp; cold starts on Render, Fly.io, Glitch &amp; Railway. Free MCP server, VS Code extension &amp; CLI guard with quota protection." />
   <meta property="og:image" content="https://anandtripathiii.github.io/cloud-keepalive-mcp/assets/banner.png" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="512" />
+  <meta property="og:image:alt" content="CloudKeepAlive MCP logo and branding banner" />
   <meta property="og:site_name" content="CloudKeepAlive MCP" />
 
   <!-- Twitter Cards -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="CloudKeepAlive MCP — Prevent Render 15-Min Cold Starts" />
-  <meta name="twitter:description" content="Universal MCP server, VS Code extension &amp; CLI tool to keep free-tier cloud deployments warm without exhausting monthly quotas." />
+  <meta name="twitter:title" content="CloudKeepAlive MCP — Stop Render &amp; Fly.io Cold Starts" />
+  <meta name="twitter:description" content="Free MCP server, VS Code extension &amp; CLI tool to keep Render, Fly.io, Glitch &amp; Railway apps awake without burning monthly quotas." />
   <meta name="twitter:image" content="https://anandtripathiii.github.io/cloud-keepalive-mcp/assets/banner.png" />
+  <meta name="twitter:image:alt" content="CloudKeepAlive MCP logo banner" />
 
   <!-- Structured Data for Google Search Rich Results -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "CloudKeepAlive MCP",
+        "url": "https://anandtripathiii.github.io/cloud-keepalive-mcp/"
+      },
       {
         "@type": "SoftwareApplication",
         "name": "CloudKeepAlive MCP",
@@ -43,7 +57,15 @@
         "installUrl": "https://marketplace.visualstudio.com/items?itemName=Anandtripathiii.cloud-keepalive-mcp",
         "codeRepository": "https://github.com/Anandtripathiii/cloud-keepalive-mcp",
         "image": "https://anandtripathiii.github.io/cloud-keepalive-mcp/assets/icon.png",
-        "description": "Universal Model Context Protocol (MCP) server, VS Code extension, and standalone CLI guard that prevents 15-minute idle spin-downs and cold starts on Render, Fly.io, Glitch, Koyeb, Railway, and Vercel.",
+        "screenshot": "https://anandtripathiii.github.io/cloud-keepalive-mcp/assets/banner.png",
+        "sameAs": [
+          "https://github.com/Anandtripathiii/cloud-keepalive-mcp",
+          "https://pypi.org/project/cloud-keepalive-mcp/",
+          "https://marketplace.visualstudio.com/items?itemName=Anandtripathiii.cloud-keepalive-mcp",
+          "https://glama.ai/mcp/servers/Anandtripathiii/cloud-keepalive-mcp",
+          "https://mcprush.com/anandtripathiii/cloudkeepalive-mcp-by-anand-tripathi"
+        ],
+        "description": "Prevent 15-minute sleep and cold starts on Render, Fly.io, Glitch, Koyeb, Railway, and Vercel. Free MCP server, VS Code extension, and CLI guard with quota protection.",
         "author": {
           "@type": "Person",
           "name": "Anand Tripathi",
@@ -60,26 +82,34 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How do I stop Render free tier from sleeping after 15 minutes?",
+            "name": "How does CloudKeepAlive stop Render from sleeping after 15 minutes?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Render free web services spin down after 15 minutes with no inbound HTTP traffic. CloudKeepAlive MCP detects .onrender.com URLs and sends lightweight keep-alive pings every 10 minutes so your deployment stays warm and responsive."
+              "text": "Render spins down free web services when they receive zero inbound HTTP traffic for 15 minutes. CloudKeepAlive sends lightweight HTTP requests every 10 minutes through Render's external URL to reset the inactivity timer without loading your database."
             }
           },
           {
             "@type": "Question",
-            "name": "Will keeping my Render site awake burn my 750 free monthly hours?",
+            "name": "Will it exhaust my 750 free monthly Render hours?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "CloudKeepAlive includes built-in quota protection via duration_hours (or --duration in CLI). You can keep an app awake for a 2-hour coding session or 4-hour demo, and it automatically stops pinging afterward so your free monthly hours are preserved."
+              "text": "No if you use quota protection. Passing --duration 4 (or duration_hours: 4 in AI chat) automatically stops pinging when your session finishes, preserving your 750 free instance hours across multiple services."
             }
           },
           {
             "@type": "Question",
-            "name": "Does CloudKeepAlive work without an AI editor or when my PC turns off?",
+            "name": "What happens if my laptop goes to sleep while running locally?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Use it in VS Code, Cursor, Claude, or Antigravity via MCP; run it standalone in any terminal with pip/uvx or run.bat (which also prevents PC idle sleep); or enable the included GitHub Actions workflow and Cloudflare Worker template for 24/7 PC-off pinging."
+              "text": "CloudKeepAlive automatically activates an OS idle-sleep lock (SetThreadExecutionState on Windows, caffeinate on macOS, systemd-inhibit on Linux) so your computer stays awake to ping while still letting your screen dim or turn off. It restores normal sleep as soon as your session ends."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I keep my site awake when my PC is completely turned off?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the included GitHub Actions workflow (.github/workflows/keep_alive.yml + sites.txt) or Cloudflare Worker (cloudflare-worker.js) in the repository for 100% free 24/7 cloud pinging."
             }
           }
         ]
@@ -474,10 +504,10 @@
   </style>
 </head>
 <body>
-  <nav>
+  <nav aria-label="Primary Navigation">
     <div class="container nav-inner">
       <a href="#" class="brand">
-        <img src="assets/icon.png" alt="CloudKeepAlive MCP Icon" />
+        <img src="assets/icon.png" alt="CloudKeepAlive MCP Icon" width="32" height="32" />
         <span>CloudKeepAlive MCP</span>
       </a>
       <div class="nav-links">
@@ -494,7 +524,7 @@
   <main class="container">
     <!-- Hero -->
     <section class="hero">
-      <img src="assets/icon.png" alt="CloudKeepAlive MCP Logo" class="hero-icon" />
+      <img src="assets/icon.png" alt="CloudKeepAlive MCP Logo" width="88" height="88" class="hero-icon" />
       <div class="pill">
         <span class="pulse-dot"></span>
         <span>v1.0.3 Live on PyPI (1k+ Downloads), VS Code Marketplace, Official MCP Registry, Glama &amp; MCPRush (Grade A)</span>
