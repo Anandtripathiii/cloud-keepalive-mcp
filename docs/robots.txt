@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+Sitemap: https://anandtripathiii.github.io/cloud-keepalive-mcp/sitemap-main.xml
 Sitemap: https://anandtripathiii.github.io/cloud-keepalive-mcp/sitemap.xml
