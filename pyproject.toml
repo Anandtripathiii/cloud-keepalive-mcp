@@ -36,7 +36,7 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/Anandtripathiii/cloud-keepalive-mcp"
+Homepage = "https://anandtripathiii.github.io/cloud-keepalive-mcp/"
 Repository = "https://github.com/Anandtripathiii/cloud-keepalive-mcp"
 Issues = "https://github.com/Anandtripathiii/cloud-keepalive-mcp/issues"
 
