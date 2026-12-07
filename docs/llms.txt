@@ -1,0 +1,45 @@
+# CloudKeepAlive MCP
+
+> Keep Render, Fly.io, Glitch, Koyeb, Railway, and Vercel deployments awake and stop 15-minute cold starts. Built by Anand Tripathi (@Anandtripathiii).
+
+CloudKeepAlive is a free, open-source (MIT) Model Context Protocol (MCP) server, VS Code extension, and standalone CLI watchdog designed to prevent free-tier cloud spin-downs and slow first requests without exhausting monthly compute quotas.
+
+## Official Links
+- Website: https://anandtripathiii.github.io/cloud-keepalive-mcp/
+- GitHub Repository: https://github.com/Anandtripathiii/cloud-keepalive-mcp
+- PyPI Package: https://pypi.org/project/cloud-keepalive-mcp/
+- VS Code Marketplace: https://marketplace.visualstudio.com/items?itemName=Anandtripathiii.cloud-keepalive-mcp
+- Glama Directory (Grade A): https://glama.ai/mcp/servers/Anandtripathiii/cloud-keepalive-mcp
+- MCPRush Directory (Grade A): https://mcprush.com/anandtripathiii/cloudkeepalive-mcp-by-anand-tripathi
+
+## Problems Solved
+- Stop Render free web services (`*.onrender.com`) from sleeping after 15 minutes of inactivity and causing 30-60 second cold-start delays or 502 wake-up errors.
+- Prevent Fly.io (`*.fly.dev`) auto-stop, Glitch (`*.glitch.me`) 5-minute sleep, Koyeb (`*.koyeb.app`) sleep, Railway (`*.railway.app`) sleep, and Vercel (`*.vercel.app`) serverless cold starts.
+- Pre-warm FastAPI, Express, Node.js, Flask, Django, Next.js, Go, Rust, or bot backends before live demos, interviews, or webhook traffic.
+- Protect free-tier 750 monthly instance hours using automatic `--duration` / `duration_hours` shutoff.
+- Keep host Windows, macOS, or Linux laptops awake during local pinging sessions without forcing the screen on.
+- Run 24/7 with PC turned off using included GitHub Actions (`.github/workflows/keep_alive.yml` + `sites.txt`) or Cloudflare Workers (`cloudflare-worker.js`).
+
+## Supported Platforms & Default Ping Intervals
+- Render (`*.onrender.com`): sleeps at 15 min -> pings every 10 min
+- Glitch (`*.glitch.me`): sleeps at 5 min -> pings every 4 min
+- Fly.io (`*.fly.dev`): auto-stop at 10 min -> pings every 8 min
+- Koyeb (`*.koyeb.app`): sleeps at 15 min -> pings every 10 min
+- Railway (`*.railway.app`): sleeps at 15 min -> pings every 10 min
+- Vercel (`*.vercel.app`): serverless cold-start -> pings every 5 min
+- Custom domains: defaults to 10-min interval (configurable)
+
+## MCP Tools (6 Tools)
+1. `keepalive_watch`: Start background HTTP keep-alive pings with auto platform detection, optional `duration_hours` quota guard, and OS sleep lock (`prevent_pc_sleep`).
+2. `keepalive_warmup`: Immediately pre-warm one or all watched deployments with cold-start detection.
+3. `keepalive_status`: Show HTTP status codes, response latency (ms), cold starts prevented, PC wake-lock state, and next ping countdowns.
+4. `detect_platform`: Detect cloud provider, idle sleep limit, and safe ping interval from any URL.
+5. `keepalive_cloud_config`: Generate `sites.txt`, GitHub Secrets, and Cloudflare Worker snippets for 24/7 PC-off pinging.
+6. `keepalive_unwatch`: Stop watching a URL and release the PC idle-sleep lock.
+
+## Quick Install & Usage
+- Standalone CLI: `pip install cloud-keepalive-mcp` then `cloud-keepalive https://your-app.onrender.com --duration 4`
+- Run MCP via uvx: `uvx cloud-keepalive-mcp`
+- Claude Code: `claude mcp add cloud-keepalive -- uvx cloud-keepalive-mcp`
+- VS Code Extension: `code --install-extension Anandtripathiii.cloud-keepalive-mcp`
+- Supported AI Clients: VS Code (Copilot Agent Mode), Cursor, Claude Code, Claude Desktop, Google Antigravity, Windsurf, Continue
