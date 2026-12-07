@@ -38,7 +38,11 @@ CloudKeepAlive is a free, open-source (MIT) Model Context Protocol (MCP) server,
 6. `keepalive_unwatch`: Stop watching a URL and release the PC idle-sleep lock.
 
 ## Quick Install & Usage
-- Standalone CLI: `pip install cloud-keepalive-mcp` then `cloud-keepalive https://your-app.onrender.com --duration 4`
+- Standalone CLI: `pip install cloud-keepalive-mcp`
+- Render example: `cloud-keepalive https://your-app.onrender.com --duration 4`
+- Fly.io example: `cloud-keepalive https://your-app.fly.dev --duration 4`
+- Glitch example: `cloud-keepalive https://your-app.glitch.me --duration 4`
+- Railway / Koyeb example: `cloud-keepalive https://your-app.up.railway.app --duration 4`
 - Run MCP via uvx: `uvx cloud-keepalive-mcp`
 - Claude Code: `claude mcp add cloud-keepalive -- uvx cloud-keepalive-mcp`
 - VS Code Extension: `code --install-extension Anandtripathiii.cloud-keepalive-mcp`
