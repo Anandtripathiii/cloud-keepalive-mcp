@@ -212,11 +212,12 @@ Local stdio/CLI mode stops if your PC shuts down or closes your editor. For **24
 
 | Platform | Idle Sleep Threshold | Cold-Start Delay | CloudKeepAlive Safe Ping |
 | :--- | :--- | :--- | :--- |
-| **Render** | **15 minutes** | **30s – 75s** | **Every 10 mins** |
-| **Glitch** | **5 minutes** | **10s – 25s** | **Every 4 mins** |
-| **Fly.io** | **10 minutes** (Auto-stop) | **5s – 15s** | **Every 8 mins** |
-| **Koyeb** | **15 minutes** (Pause) | **20s – 40s** | **Every 10 mins** |
-| **Vercel** | Serverless Cold-Start | **1s – 5s** | **Every 5 mins** |
+| **Render** | approx. **15 minutes** | approx. **30s – 60s** | **Every 10 mins** |
+| **Fly.io** | approx. **Auto-stop on idle** (when configured) | approx. **5s – 15s** | **Every 8 mins** |
+| **Koyeb** | approx. **15 – 60 minutes** (Scale-to-zero) | approx. **5s – 30s** | **Every 10 mins** |
+
+> Numbers are approximate and may change. Check your platform's docs.
+> **Vercel & Glitch note:** Vercel is serverless, so it does not sleep like a server and keep-alive pinging is usually not needed. Glitch discontinued web app hosting in July 2025.
 
 ---
 
