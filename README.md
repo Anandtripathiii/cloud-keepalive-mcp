@@ -82,6 +82,15 @@ Prerequisite: [`uv`](https://docs.astral.sh/uv/) installed (`powershell -Executi
 
 ---
 
+## ⚙️ How it works
+
+1. Install it (`pip`, or your AI editor).
+2. Run it with your site link and hours.
+3. Watch the status lines. `[ OK ]` means your site is awake.
+4. It stops by itself when the time ends. Optional: get a Discord message if your site goes down.
+
+---
+
 ## ✨ Features & Tools
 
 - **`keepalive_watch`**: Keep any URL awake with automatic platform detection (10m for Render, 4m for Glitch, 8m for Fly.io), optional `duration_hours` quota protection, and automatic PC idle-sleep prevention (`prevent_pc_sleep`).

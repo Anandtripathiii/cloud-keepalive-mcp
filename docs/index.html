@@ -579,12 +579,11 @@
         <span>CloudKeepAlive MCP</span>
       </a>
       <div class="nav-links">
-        <a href="#whats-new" class="hide-mobile">What's New</a>
         <a href="#install" class="hide-mobile">Install</a>
+        <a href="#how-it-works" class="hide-mobile">How It Works</a>
+        <a href="#whats-new" class="hide-mobile">What's New</a>
         <a href="#generator" class="hide-mobile">Generator</a>
         <a href="#platforms" class="hide-mobile">Platforms</a>
-        <a href="#use-cases" class="hide-mobile">Use Cases</a>
-        <a href="#compare" class="hide-mobile">Compare</a>
         <a href="#faq" class="hide-mobile">FAQ</a>
         <a href="https://github.com/Anandtripathiii/cloud-keepalive-mcp" target="_blank" rel="noopener">GitHub</a>
         <a href="https://marketplace.visualstudio.com/items?itemName=Anandtripathiii.cloud-keepalive-mcp" class="nav-cta" target="_blank" rel="noopener">VS Code Marketplace</a>
@@ -598,25 +597,22 @@
       <img src="assets/icon.png" alt="CloudKeepAlive MCP Logo" width="88" height="88" class="hero-icon" />
       <div class="pill">
         <span class="pulse-dot"></span>
-        <span>Live on PyPI (1k+ Downloads), VS Code Marketplace, Official MCP Registry, Glama &amp; MCPRush (Grade A)</span>
+        <span>v1.0.4 Live on PyPI · VS Code Marketplace · Official MCP Registry</span>
       </div>
       <h1>Keep <span>Render, Fly.io &amp; Glitch</span> Awake — Stop 15-Min Cold Starts.</h1>
       <p class="hero-sub">
-        A universal, zero-dependency <strong>MCP server</strong>, <strong>VS Code extension</strong>, and <strong>CLI watchdog</strong> that keeps free-tier deployments warm without burning monthly compute quotas — built by <a href="https://github.com/Anandtripathiii" style="color: var(--cream); text-decoration: underline;">Anand Tripathi</a>.
+        Zero-dependency <strong>MCP server</strong>, <strong>VS Code extension</strong>, and <strong>CLI watchdog</strong> for free-tier deployments — by <a href="https://github.com/Anandtripathiii" style="color: var(--cream); text-decoration: underline;">Anand Tripathi</a>.
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://marketplace.visualstudio.com/items?itemName=Anandtripathiii.cloud-keepalive-mcp" target="_blank" rel="noopener">Install VS Code Extension</a>
         <a class="btn btn-secondary" href="https://pypi.org/project/cloud-keepalive-mcp/" target="_blank" rel="noopener">View on PyPI</a>
-        <a class="btn btn-secondary" href="https://glama.ai/mcp/servers/Anandtripathiii/cloud-keepalive-mcp" target="_blank" rel="noopener">Glama (Grade A)</a>
-        <a class="btn btn-secondary" href="https://mcprush.com/anandtripathiii/cloudkeepalive-mcp-by-anand-tripathi" target="_blank" rel="noopener">MCPRush (Grade A)</a>
         <a class="btn btn-secondary" href="https://github.com/Anandtripathiii/cloud-keepalive-mcp" target="_blank" rel="noopener">Star on GitHub</a>
       </div>
       <div class="trust-row">
         <span class="trust-chip"><strong>Zero</strong> Dependencies</span>
-        <span class="trust-chip"><strong>Any</strong> Language / Framework</span>
         <span class="trust-chip"><strong>Quota</strong> Auto-Shutoff</span>
         <span class="trust-chip"><strong>PC</strong> Idle-Sleep Lock</span>
-        <span class="trust-chip"><strong>24/7</strong> GitHub Actions &amp; Worker</span>
+        <span class="trust-chip"><strong>24/7</strong> Cloud Mode</span>
       </div>
     </section>
 
@@ -624,39 +620,38 @@
     <section id="whats-new">
       <div class="section-head">
         <h2>What's New</h2>
-        <p>Recent CLI, launcher, alerting, and Windows console upgrades included in v1.0.4 and latest <code>server.py</code>.</p>
+        <p>Latest CLI, launcher, and alert updates.</p>
       </div>
       <div class="cards" style="margin-bottom: 16px;">
         <div class="card">
           <h3>Live 1-Second Countdown</h3>
-          <p>Updates one clean status line every second in interactive terminals and stays silent in piped CI logs.</p>
+          <p>Updates one timer line every second in terminals and stays quiet in CI logs.</p>
         </div>
         <div class="card">
           <h3>Smart Duration Units</h3>
-          <p>Pass <code>--duration</code> as <code>90s</code>, <code>30m</code>, <code>4h</code>, <code>2d</code>, or plain hours, with adaptive time display down to the second.</p>
+          <p>Accepts <code>90s</code>, <code>30m</code>, <code>4h</code>, <code>2d</code>, or plain hours.</p>
         </div>
         <div class="card">
           <h3>Plain ASCII Output</h3>
-          <p>Uses clean <code>[ OK ]</code>, <code>[FAIL]</code>, <code>[ !! ]</code>, and <code>[ .. ]</code> markers with no emojis so Windows terminals render cleanly.</p>
+          <p>Uses clean <code>[ OK ]</code>, <code>[FAIL]</code>, <code>[ !! ]</code>, and <code>[ .. ]</code> tags with no emojis.</p>
         </div>
         <div class="card">
-          <h3>Quick <code>--once</code> Check</h3>
-          <p>Ping a site once and exit right away to verify if it is awake, waking from sleep, or unreachable.</p>
+          <h3>Quick <code>--once</code> &amp; Multi-URL</h3>
+          <p>Check one site right away with <code>--once</code>, or pass several URLs together.</p>
         </div>
         <div class="card">
-          <h3>Multiple URLs in One Run</h3>
-          <p>Pass space- or comma-separated deployment URLs together and ping them at the shortest safe interval.</p>
+          <h3>Discord Failure Alerts</h3>
+          <p>Set <code>CLOUDKEEPALIVE_DISCORD</code> to get an alert after 3 failed pings.</p>
         </div>
         <div class="card">
-          <h3>Discord Failure Alerts &amp; Launchers</h3>
-          <p>Set <code>CLOUDKEEPALIVE_DISCORD</code> for an alert after 3 failed pings, or start fast with <code>run.bat</code> and <code>run.sh</code>.</p>
+          <h3>Easy Launchers</h3>
+          <p>Start with one step using <code>run.bat</code> on Windows or <code>bash run.sh</code> on Mac/Linux.</p>
         </div>
       </div>
       <div class="panel" style="padding: 22px;">
-        <div class="out-label">Quick Examples &amp; Real Terminal Output</div>
+        <div class="out-label">Examples &amp; Sample Output</div>
         <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button>cloud-keepalive https://your-app.onrender.com --duration 30m
 cloud-keepalive https://your-app.onrender.com --once
-cloud-keepalive https://api.onrender.com https://web.fly.dev --duration 4h
 
 =================================================================
  CLOUDKEEPALIVE - Standalone Keep-Alive &amp; Anti-Cold-Start Guard
@@ -669,8 +664,8 @@ cloud-keepalive https://api.onrender.com https://web.fly.dev --duration 4h
     <!-- Install Section -->
     <section id="install">
       <div class="section-head">
-        <h2>Install in Seconds — With or Without AI</h2>
-        <p>Use CloudKeepAlive inside VS Code, Cursor, Claude, or Antigravity, or run it standalone in any terminal.</p>
+        <h2>Install in Seconds</h2>
+        <p>Run in VS Code, Cursor, Claude, Antigravity, or standalone in your terminal.</p>
       </div>
       <div class="panel">
         <div class="tabs" role="tablist">
@@ -713,6 +708,32 @@ cloud-keepalive https://your-app.onrender.com --once</div>
 # 3. Enable "CloudKeepAlive 24/7 Pinger" in GitHub Actions (pings every 5m)</div>
             <p class="tab-note">Add a Secret named <code>CLOUDKEEPALIVE_DISCORD</code> to get alerts. Cloud mode sends an alert only when 3 tries in a row fail, and has no recovery message. Need exact-minute edge execution? Deploy the included <code>cloudflare-worker.js</code> on Cloudflare Workers (100,000 free requests/day).</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how-it-works">
+      <div class="section-head">
+        <h2>How it works</h2>
+        <p>Four steps from install to keeping your deployment awake.</p>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <h3>1. Install</h3>
+          <p>Install it (pip, or your AI editor).</p>
+        </div>
+        <div class="card">
+          <h3>2. Run</h3>
+          <p>Run it with your site link and hours.</p>
+        </div>
+        <div class="card">
+          <h3>3. Watch</h3>
+          <p>Watch the status lines. <code>[ OK ]</code> means your site is awake.</p>
+        </div>
+        <div class="card">
+          <h3>4. Auto-stop</h3>
+          <p>It stops by itself when the time ends. Optional: get a Discord message if your site goes down.</p>
         </div>
       </div>
     </section>
@@ -763,33 +784,33 @@ cloud-keepalive https://your-app.onrender.com --once</div>
     <!-- Features / Tools -->
     <section>
       <div class="section-head">
-        <h2>6 Native MCP Tools &amp; Built-In Protections</h2>
-        <p>Works across Python, Node.js, Go, Rust, Next.js, or static sites without modifying a single line of your app code.</p>
+        <h2>6 Native MCP Tools</h2>
+        <p>Works with any language or framework without changing app code.</p>
       </div>
       <div class="cards">
         <div class="card">
           <h3><code>keepalive_watch</code></h3>
-          <p>Starts background keep-alive pings with automatic platform interval selection, <code>duration_hours</code> quota cutoff, and host PC idle-sleep prevention.</p>
+          <p>Starts background keep-alive pings with quota cutoff and wake-lock.</p>
         </div>
         <div class="card">
           <h3><code>keepalive_warmup</code></h3>
-          <p>Fires an instant pre-warm HTTP request with cold-start detection before live demos, evaluations, or traffic spikes.</p>
+          <p>Sends an instant pre-warm ping before demos or traffic.</p>
         </div>
         <div class="card">
           <h3><code>keepalive_status</code></h3>
-          <p>Reports HTTP response codes, millisecond latency, cold starts prevented, PC wake-lock state, and next ping countdowns.</p>
+          <p>Shows HTTP codes, response times, and next ping countdowns.</p>
         </div>
         <div class="card">
           <h3><code>detect_platform</code></h3>
-          <p>Inspects any URL to identify Render, Glitch, Fly.io, Koyeb, Railway, or Vercel sleep rules and safe ping intervals.</p>
+          <p>Detects the hosting platform and picks a safe interval.</p>
         </div>
         <div class="card">
           <h3><code>keepalive_cloud_config</code></h3>
-          <p>Exports ready-to-paste <code>sites.txt</code>, GitHub Secrets, and Cloudflare Worker targets so deployments stay warm when your PC is off.</p>
+          <p>Generates 24/7 GitHub Actions and Cloudflare Worker configs.</p>
         </div>
         <div class="card">
           <h3><code>keepalive_unwatch</code></h3>
-          <p>Cleanly stops monitoring a deployment URL and automatically releases your computer's idle-sleep lock.</p>
+          <p>Stops watching a URL and releases your sleep lock.</p>
         </div>
       </div>
     </section>
@@ -798,7 +819,7 @@ cloud-keepalive https://your-app.onrender.com --once</div>
     <section id="platforms">
       <div class="section-head">
         <h2>Supported Cloud Platforms &amp; Sleep Thresholds</h2>
-        <p>Polite, platform-compliant ping intervals calibrated below each provider's spin-down threshold.</p>
+        <p>Ping intervals calibrated below each host's idle spin-down limit.</p>
       </div>
       <div class="table-wrap">
         <table>
@@ -852,153 +873,33 @@ cloud-keepalive https://your-app.onrender.com --once</div>
       </div>
     </section>
 
-    <!-- Common Problems & Use Cases -->
-    <section id="use-cases">
-      <div class="section-head">
-        <h2>Solve Every Free-Tier Spin-Down &amp; Cold Start Scenario</h2>
-        <p>Built for developers, students, hackathons, API backends, and AI agents tired of waiting 60 seconds for sleeping deployments.</p>
-      </div>
-      <div class="cards">
-        <div class="card">
-          <h3>Stop Render 15-Min Spin-Down</h3>
-          <p>Eliminate slow first page loads, timeout errors, and <code>502</code> wake-up delays on <code>*.onrender.com</code> free web services without upgrading plans or touching app code.</p>
-        </div>
-        <div class="card">
-          <h3>Keep FastAPI, Express &amp; Bots Warm</h3>
-          <p>Ping any <code>/health</code> or API route across <strong>FastAPI</strong>, <strong>Flask</strong>, <strong>Django</strong>, <strong>Node.js / Express</strong>, <strong>Next.js</strong>, <strong>Go</strong>, <strong>Spring Boot</strong>, or Telegram and Discord webhook bots.</p>
-        </div>
-        <div class="card">
-          <h3>Pre-Warm Before Demos &amp; Interviews</h3>
-          <p>Run <code>keepalive_warmup</code> or <code>--duration 4</code> right before a recruiter check, client pitch, or live presentation so every endpoint responds in milliseconds.</p>
-        </div>
-        <div class="card">
-          <h3>Fly.io Auto-Stop, Glitch &amp; Railway</h3>
-          <p>Automatic interval tuning keeps <strong>Fly.io</strong> (8m), <strong>Glitch</strong> (4m), <strong>Koyeb</strong> (10m), <strong>Railway</strong> (10m), and <strong>Vercel</strong> (5m) instances warm safely.</p>
-        </div>
-        <div class="card">
-          <h3>Free Alternative to Hosted Pingers</h3>
-          <p>Replace third-party dashboards like RenderPing, UptimeRobot, or Cron-job.org with an open-source MCP tool or your own 24/7 GitHub Actions / Cloudflare Worker pinger.</p>
-        </div>
-        <div class="card">
-          <h3>Native AI IDE &amp; Terminal Control</h3>
-          <p>Ask <strong>VS Code Copilot</strong>, <strong>Cursor</strong>, <strong>Claude</strong>, or <strong>Antigravity</strong> in plain English—or run <code>cloud-keepalive</code> standalone via <code>pip</code> / <code>uvx</code>.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Comparison -->
-    <section id="compare">
-      <div class="section-head">
-        <h2>CloudKeepAlive MCP vs. External Cron Pingers</h2>
-        <p>Why developers choose a quota-safe MCP &amp; self-hosted watchdog over blind external cron monitors.</p>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Capability</th>
-              <th>CloudKeepAlive MCP</th>
-              <th>Typical Hosted Cron / Uptime Pingers</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>AI IDE Integration (MCP)</strong></td>
-              <td><span class="badge-green">VS Code, Cursor, Claude, Antigravity</span></td>
-              <td>Manual browser dashboard only</td>
-            </tr>
-            <tr>
-              <td><strong>750-Hour Quota Auto-Shutoff</strong></td>
-              <td><span class="badge-green">Built-in (<code>--duration</code>)</span></td>
-              <td>Runs blindly 24/7 unless paused manually</td>
-            </tr>
-            <tr>
-              <td><strong>Smart Platform Interval Detection</strong></td>
-              <td><span class="badge-green">Auto-tunes Render, Fly, Glitch, Railway</span></td>
-              <td>Fixed manual cron interval</td>
-            </tr>
-            <tr>
-              <td><strong>24/7 PC-Off Cloud Mode</strong></td>
-              <td><span class="badge-green">GitHub Actions + Cloudflare Worker export</span></td>
-              <td>Depends on third-party hosted service</td>
-            </tr>
-            <tr>
-              <td><strong>Account / Signup Required</strong></td>
-              <td><span class="badge-green">None (100% Open Source MIT)</span></td>
-              <td>Account signup &amp; free-tier monitor limits</td>
-            </tr>
-            <tr>
-              <td><strong>Host Laptop Sleep Protection</strong></td>
-              <td><span class="badge-green">Windows, macOS &amp; Linux wake-lock</span></td>
-              <td>Not applicable</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
     <!-- FAQ -->
     <section id="faq">
       <div class="section-head">
         <h2>Frequently Asked Questions</h2>
-        <p>Answers on keeping Render awake, free-tier quotas, frameworks, <code>/health</code> endpoints, and 24/7 uptime.</p>
+        <p>Quick answers about Render sleep limits, quotas, and 24/7 cloud mode.</p>
       </div>
       <div class="faq-list">
         <details open>
-          <summary>How does CloudKeepAlive stop Render from sleeping or spinning down after 15 minutes?</summary>
-          <p>Render spins down free web services after 15 minutes with zero inbound HTTP traffic, causing 30–60 second cold starts or temporary <code>502</code> wake-up delays. CloudKeepAlive sends lightweight HTTP requests every 10 minutes through your external URL to reset the inactivity timer without loading your database.</p>
-        </details>
-        <details>
-          <summary>Is CloudKeepAlive a free alternative to RenderPing, UptimeRobot, and Cron-job.org?</summary>
-          <p>Yes. CloudKeepAlive is 100% free and open-source (MIT) with no account signup. Unlike hosted web dashboards, it runs directly inside AI IDEs via MCP or in your terminal CLI, protects your free monthly quota with auto-shutoff timers, and generates self-hosted 24/7 GitHub Actions or Cloudflare Worker pingers.</p>
+          <summary>How does CloudKeepAlive stop Render from sleeping after 15 minutes?</summary>
+          <p>Render sleeps free web apps after 15 minutes with no traffic. CloudKeepAlive sends light HTTP pings every 10 minutes to reset the timer.</p>
         </details>
         <details>
           <summary>Will it exhaust my 750 free monthly Render hours?</summary>
-          <p>No if you use quota protection. Passing <code>--duration 30m</code> or <code>--duration 4h</code> (supports <code>s</code>, <code>m</code>, <code>h</code>, <code>d</code>, or plain hours; <code>duration_hours</code> in AI chat) automatically stops pinging when your session ends, showing a live second-by-second countdown and preserving your 750 free instance hours.</p>
+          <p>No if you pass <code>--duration 30m</code> or <code>--duration 4h</code>. Pinging stops automatically when the timer ends.</p>
         </details>
         <details>
-          <summary>Does CloudKeepAlive work with FastAPI, Express, Node.js, Flask, Django, Next.js, or bots?</summary>
-          <p>Yes. Because it sends standard HTTP requests to your live URL or <code>/health</code> route, it works with any backend or frontend framework — FastAPI, Flask, Django, Express, Node.js, Next.js, Go, Rust, Spring Boot, or Discord and Telegram webhook bots.</p>
+          <summary>Can I use it without an AI editor or MCP?</summary>
+          <p>Yes, install via <code>pip</code> or run <code>run.bat</code> / <code>bash run.sh</code>. It supports multiple URLs, <code>--once</code> checks, and <code>CLOUDKEEPALIVE_DISCORD</code> alerts.</p>
         </details>
         <details>
-          <summary>Does it support Fly.io auto-stop, Glitch sleep, Koyeb, Railway, and Vercel cold starts?</summary>
-          <p>Yes. CloudKeepAlive automatically detects <code>*.onrender.com</code> (10m), <code>*.glitch.me</code> (4m), <code>*.fly.dev</code> (8m), <code>*.koyeb.app</code> (10m), <code>*.railway.app</code> (10m), and <code>*.vercel.app</code> (5m), plus any custom domain URL.</p>
+          <summary>What happens if my laptop sleeps while running locally?</summary>
+          <p>CloudKeepAlive locks idle sleep while watching so pings keep running. Your screen can still dim, and normal sleep resumes afterward.</p>
         </details>
         <details>
-          <summary>Should I ping a /health endpoint instead of my homepage?</summary>
-          <p>Yes. Pointing CloudKeepAlive at a lightweight <code>/health</code> or <code>/ping</code> endpoint returning <code>200 OK</code> keeps your service warm without triggering database queries or heavy server-side rendering on every ping.</p>
+          <summary>How do I keep my site awake 24/7 when my PC is off?</summary>
+          <p>Use the included GitHub Actions workflow or Cloudflare Worker. Add a Secret named <code>CLOUDKEEPALIVE_DISCORD</code> to get alerts when 3 tries fail.</p>
         </details>
-        <details>
-          <summary>Which AI editors and MCP clients support CloudKeepAlive MCP?</summary>
-          <p>VS Code (Copilot Agent Mode via the VS Code Marketplace extension), Cursor, Claude Code, Claude Desktop, Google Antigravity, Windsurf, and Continue via <code>uvx cloud-keepalive-mcp</code>.</p>
-        </details>
-        <details>
-          <summary>Can I use CloudKeepAlive without an AI client or MCP?</summary>
-          <p>Yes. Install with <code>pip install cloud-keepalive-mcp</code> (or double-click <code>run.bat</code> on Windows / run <code>bash run.sh</code> on Mac and Linux). You can pass multiple URLs at once, test quickly with <code>--once</code>, use <code>90s</code> / <code>30m</code> / <code>4h</code> / <code>2d</code> durations with clean ASCII live timers (<code>[ OK ]</code> / <code>[FAIL]</code>), and set <code>CLOUDKEEPALIVE_DISCORD</code> for failure alerts.</p>
-        </details>
-        <details>
-          <summary>What happens if my laptop goes to sleep while running locally?</summary>
-          <p>CloudKeepAlive automatically activates an OS idle-sleep lock (<code>SetThreadExecutionState</code> on Windows, <code>caffeinate</code> on macOS, <code>systemd-inhibit</code> on Linux) so your computer stays awake to ping while still letting your screen dim or turn off. It restores normal sleep as soon as your session ends.</p>
-        </details>
-        <details>
-          <summary>How do I keep my site awake 24/7 when my PC is completely turned off?</summary>
-          <p>Use the included <strong>GitHub Actions workflow</strong> (<code>.github/workflows/keep_alive.yml</code> + <code>sites.txt</code>) or <strong>Cloudflare Worker</strong> (<code>cloudflare-worker.js</code>) in the repository for 100% free 24/7 cloud pinging. Add a Secret named <code>CLOUDKEEPALIVE_DISCORD</code> to get alerts. Cloud mode sends an alert only when 3 tries in a row fail, and has no recovery message.</p>
-        </details>
-      </div>
-    </section>
-    <!-- Verified Audits -->
-    <section id="audits">
-      <div class="section-head">
-        <h2>Verified Security &amp; Directory Audits</h2>
-        <p>Independently scanned and graded across public MCP directories and PyPI download trackers.</p>
-      </div>
-      <div style="display:flex; flex-wrap:wrap; gap:16px; align-items:center;">
-        <a href="https://glama.ai/mcp/servers/Anandtripathiii/cloud-keepalive-mcp" target="_blank" rel="noopener">
-          <img src="https://glama.ai/mcp/servers/Anandtripathiii/cloud-keepalive-mcp/badge" width="360" alt="CloudKeepAlive MCP server on Glama" style="max-width:100%; border-radius:12px;" loading="lazy" />
-        </a>
-        <a href="https://mcprush.com/anandtripathiii/cloudkeepalive-mcp-by-anand-tripathi" target="_blank" rel="noopener">
-          <img src="https://mcprush.com/badge/cloudkeepalive-mcp-by-anand-tripathi/card.svg" width="360" alt="CloudKeepAlive MCP by Anand Tripathi MCP server" style="max-width:100%; border-radius:12px;" loading="lazy" />
-        </a>
       </div>
     </section>
   </main>
