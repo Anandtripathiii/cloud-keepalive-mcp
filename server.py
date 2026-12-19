@@ -159,6 +159,65 @@ def execute_http_ping(url: str, timeout: int = 90) -> dict:
     return result
 
 
+def send_discord_alert(webhook_url: str, text: str) -> bool:
+    """Send an optional alert to a Discord webhook using Python standard library only."""
+    if not webhook_url or not webhook_url.startswith(("http://", "https://")):
+        return False
+
+    payload = json.dumps({"content": text}).encode("utf-8")
+    req = urllib.request.Request(
+        webhook_url,
+        data=payload,
+        headers={
+            "Content-Type": "application/json",
+            "User-Agent": "CloudKeepAlive-MCP/1.0",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=10) as res:
+            return 200 <= res.status < 300
+    except Exception as e:
+        log_debug(f"Failed to send Discord alert: {e}")
+        return False
+
+
+class FailureAlertTracker:
+    """Tracks consecutive ping failures per URL and triggers once at threshold until recovery."""
+
+    def __init__(self, threshold: int = 3):
+        self.threshold = threshold
+        self.consecutive_failures = {}
+        self.alerted = set()
+
+    def record(self, url: str, res: dict, webhook_url: str = "") -> str:
+        if res.get("success"):
+            was_alerted = url in self.alerted
+            self.consecutive_failures[url] = 0
+            if was_alerted:
+                self.alerted.discard(url)
+                if webhook_url:
+                    send_discord_alert(
+                        webhook_url,
+                        f"✅ CloudKeepAlive Recovery: {url} is back online (HTTP {res.get('status')}).",
+                    )
+                return "recovered"
+            return ""
+
+        count = self.consecutive_failures.get(url, 0) + 1
+        self.consecutive_failures[url] = count
+        if count >= self.threshold and url not in self.alerted:
+            self.alerted.add(url)
+            if webhook_url:
+                send_discord_alert(
+                    webhook_url,
+                    f"🚨 CloudKeepAlive Alert: {url} failed {count} consecutive pings "
+                    f"(last error: {res.get('error')}).",
+                )
+            return "alerted"
+        return ""
+
+
 class SleepInhibitor:
     """Prevents the host PC from entering idle sleep while keep-alive watches are active.
 
@@ -846,6 +905,8 @@ def run_cli_mode(
 
     inhibitor = SleepInhibitor()
     wake_locked = False if allow_sleep else inhibitor.acquire()
+    discord_webhook = os.environ.get("CLOUDKEEPALIVE_DISCORD", "").strip()
+    alert_tracker = FailureAlertTracker(threshold=3)
 
     print("\n" + "-" * 65)
     for url in urls:
@@ -862,6 +923,8 @@ def run_cli_mode(
         print(" PC Sleep : Allowed (--allow-sleep enabled)")
     else:
         print(" PC Sleep : OS wake-lock unavailable on this platform")
+    if discord_webhook:
+        print(" Alerts   : Discord enabled via CLOUDKEEPALIVE_DISCORD (after 3 failed pings)")
     print("-" * 65 + "\n")
 
     start_time = time.time()
@@ -892,6 +955,11 @@ def run_cli_mode(
                     ),
                     flush=True,
                 )
+                alert_event = alert_tracker.record(url, res, discord_webhook)
+                if alert_event == "alerted" and discord_webhook:
+                    print(f"  [Alert] Sent Discord failure alert for {url}.", flush=True)
+                elif alert_event == "recovered" and discord_webhook:
+                    print(f"  [Alert] Sent Discord recovery notice for {url}.", flush=True)
 
             # Calculate sleep seconds until next ping using the tightest platform interval
             sleep_sec = sleep_min * 60

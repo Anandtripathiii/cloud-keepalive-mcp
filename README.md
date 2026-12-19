@@ -210,6 +210,7 @@ cloud-keepalive https://my-backend.onrender.com --once   # Quick one-time awake 
 *(Or clone the repo and double-click `run.bat` on Windows, run `bash run.sh` on Mac/Linux, or run `python server.py https://my-backend.onrender.com --duration 0.5`.)*
 
 - **Auto PC Idle-Sleep Lock:** While running locally, CloudKeepAlive automatically prevents Windows, macOS, and Linux from entering **idle sleep** so pings never stop when you step away (your display can still dim/turn off). Pass `--allow-sleep` to disable.
+- **Optional Discord Alerts (`CLOUDKEEPALIVE_DISCORD`):** Set the `CLOUDKEEPALIVE_DISCORD` environment variable to a Discord webhook URL to receive a single alert after 3 consecutive failed pings (and a recovery notice when the deployment comes back up). Keep your webhook URL private — never save it inside repo files or commit it to Git.
 
 ---
 
