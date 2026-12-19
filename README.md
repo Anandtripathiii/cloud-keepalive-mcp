@@ -199,8 +199,14 @@ Local stdio/CLI mode stops if your PC shuts down or closes your editor. For **24
 
 ### Option A: GitHub Actions (Included)
 1. Fork this repo.
-2. Add your URL(s) to [`sites.txt`](sites.txt) (or set GitHub Repo Secret `CLOUDKEEPALIVE_URLS`).
-3. Enable [`.github/workflows/keep_alive.yml`](.github/workflows/keep_alive.yml) in the **Actions** tab (pings every 5 minutes).
+2. Add your URL(s) to [`sites.txt`](sites.txt) (or set GitHub Repo Secret/Variable `CLOUDKEEPALIVE_URLS`).
+3. Enable [`.github/workflows/keep_alive.yml`](.github/workflows/keep_alive.yml) in the **Actions** tab (runs on a `*/5 * * * *` schedule).
+
+> **Good to know**
+> - GitHub may run the schedule a few minutes late under queue load. This is normal.
+> - If the repo has no activity for 60 days, GitHub pauses scheduled workflows. Open the **Actions** tab and click **Enable** again.
+> - Render's free plan has about 750 hours per month. Keeping one site awake 24/7 uses about 720 of them.
+> - Your site URL is usually not secret. You can store it as a GitHub **Variable** (`vars.CLOUDKEEPALIVE_URLS`) instead of a Secret if you prefer.
 
 ### Option B: Cloudflare Worker (Zero Cron Jitter, Free)
 1. Paste [`cloudflare-worker.js`](cloudflare-worker.js) into a free Cloudflare Worker.
