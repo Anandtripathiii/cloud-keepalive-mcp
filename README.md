@@ -227,6 +227,18 @@ Local stdio/CLI mode stops if your PC shuts down or closes your editor. For **24
 
 ---
 
+## 🛠️ Troubleshooting
+
+| Problem | Fix |
+| :--- | :--- |
+| `python` is not recognized | Install Python from [python.org](https://python.org) and check **"Add Python to PATH"**, or try `py` (Windows) / `python3` (Mac/Linux). |
+| Site still slow on first visit | Pings must start **before** the site sleeps; run an instant warmup right after deploying (or start `cloud-keepalive` before demos). |
+| MCP tool does not show in AI app | Verify `uv`/`uvx` is on PATH (or use the full path to `server.py`), then fully restart your IDE or Claude Desktop. |
+| GitHub Actions stopped running | GitHub pauses scheduled workflows after 60 days with no repo activity. Open **Actions** → click **Enable workflow**. |
+| URL is rejected or unreachable | Ensure the URL starts with `https://` (or `http://`) and opens normally in your browser. |
+
+---
+
 ## ⚠️ Limitations & Responsible Use
 
 - **Local stdio / CLI mode:** Pings only run while your computer and editor/terminal are powered on (auto wake-lock prevents *idle* sleep, not manual shutdown or lid-close). Use **Cloud Mode** (GitHub Actions / Cloudflare Worker) for 24/7 uptime when your PC is off.
