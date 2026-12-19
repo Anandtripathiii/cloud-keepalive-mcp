@@ -798,6 +798,47 @@ def run_mcp_server():
         manager.inhibitor.release()
 
 
+def _fmt_timer_clock(seconds: float, include_hours: bool = True, pad_hours: bool = True) -> str:
+    """Format seconds as MMm SSs or HHh MMm SSs for countdown lines."""
+    total = max(0, int(seconds))
+    h, rem = divmod(total, 3600)
+    m, s = divmod(rem, 60)
+    if not include_hours and h == 0:
+        return f"{m:02d}m {s:02d}s"
+    h_str = f"{h:02d}" if pad_hours else f"{h}"
+    return f"{h_str}h {m:02d}m {s:02d}s"
+
+
+def wait_with_timer(interval_sec: float, started_at: float, expires_at: float = None):
+    """Sleep in 1-second steps and redraw one live countdown line when attached to a TTY."""
+    live = sys.stdout.isatty()
+    next_at = time.time() + interval_sec
+    try:
+        while True:
+            now = time.time()
+            target_end = min(next_at, expires_at) if expires_at is not None else next_at
+            rem = target_end - now
+            if rem <= 0:
+                break
+
+            if live:
+                next_str = _fmt_timer_clock(next_at - now, include_hours=False)
+                run_str = _fmt_timer_clock(now - started_at, include_hours=True, pad_hours=True)
+                if expires_at is not None:
+                    stops_str = _fmt_timer_clock(expires_at - now, include_hours=True, pad_hours=False)
+                else:
+                    stops_str = "continuous"
+                line = f"{INFO} next ping in {next_str} | running {run_str} | stops in {stops_str}"
+                sys.stdout.write("\r" + line[:79].ljust(79))
+                sys.stdout.flush()
+
+            time.sleep(min(1.0, rem))
+    finally:
+        if live:
+            sys.stdout.write("\r" + " " * 79 + "\r")
+            sys.stdout.flush()
+
+
 def format_cli_status_line(
     url: str,
     res: dict,
@@ -962,17 +1003,11 @@ def run_cli_mode(
                 elif alert_event == "recovered" and discord_webhook:
                     print(f"  [Alert] Sent Discord recovery notice for {url}.", flush=True)
 
-            # Calculate sleep seconds until next ping using the tightest platform interval
+            # Calculate wait duration and show live 1-second countdown if interactive TTY
             sleep_sec = sleep_min * 60
-            if expires_at is not None:
-                remaining_f = expires_at - time.time()
-                if remaining_f <= 0:
-                    continue
-                wait_sec = min(sleep_sec, remaining_f)
-            else:
-                wait_sec = sleep_sec
-
-            time.sleep(wait_sec)
+            if expires_at is not None and expires_at <= time.time():
+                continue
+            wait_with_timer(sleep_sec, start_time, expires_at)
 
     except KeyboardInterrupt:
         print("\n\n[CloudKeepAlive] Stopped by user. Your deployment was kept awake. Goodbye!")
