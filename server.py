@@ -738,6 +738,40 @@ def run_mcp_server():
         manager.inhibitor.release()
 
 
+def format_cli_status_line(
+    url: str,
+    res: dict,
+    interval_min: int,
+    expires_at: float = None,
+    show_url: bool = False,
+) -> str:
+    """Format a single concise live status line for CLI output."""
+    secs = res["latency_ms"] / 1000.0
+    now_str = datetime.now().strftime("%H:%M:%S")
+    prefix = f"[{urlparse(url).netloc or url}] " if show_url else ""
+
+    if res["success"]:
+        icon = "✅"
+        cold = " [COLD BOOT WOKE UP!]" if res["cold_start_detected"] else ""
+        result_part = f"ping OK ({res['status']}, {secs:.1f}s){cold}"
+    else:
+        icon = "❌"
+        result_part = (
+            f"ping FAILED ({res['error']}, {secs:.1f}s)"
+            " — Check URL (must start with https://) or verify site is up"
+        )
+
+    if expires_at is not None:
+        rem_sec = max(0, int(expires_at - time.time()))
+        hrs, rem = divmod(rem_sec, 3600)
+        mins = rem // 60
+        stops_part = f"stops in {hrs}h {mins}m"
+    else:
+        stops_part = "continuous (Ctrl+C to stop)"
+
+    return f"{icon} {now_str}  {prefix}{result_part} | next in {interval_min} min | {stops_part}"
+
+
 def run_cli_mode(
     urls: list = None,
     duration_hours: float = None,
@@ -808,31 +842,29 @@ def run_cli_mode(
                 break
 
             ping_count += 1
-            print(f"[{datetime.now().strftime('%H:%M:%S')}] Keep-Alive Ping #{ping_count}")
+            sleep_min = interval_min or min(detect_platform_info(u)["recommended_interval_min"] for u in urls)
             for url in urls:
-                print(f"  -> Pinging {url} ... ", end="", flush=True)
                 res = execute_http_ping(url)
-                if res["success"]:
-                    status = res["status"]
-                    lat = f"{res['latency_ms']}ms"
-                    cold = " [COLD BOOT WOKE UP!]" if res["cold_start_detected"] else ""
-                    print(f"✓ AWAKE (HTTP {status}, Latency: {lat}){cold}")
-                else:
-                    print(f"⚠ FAILED (Reason: {res['error']}) - Will retry next cycle")
+                print(
+                    format_cli_status_line(
+                        url,
+                        res,
+                        interval_min=sleep_min,
+                        expires_at=expires_at,
+                        show_url=(len(urls) > 1),
+                    ),
+                    flush=True,
+                )
 
             # Calculate sleep seconds until next ping using the tightest platform interval
-            sleep_min = interval_min or min(detect_platform_info(u)["recommended_interval_min"] for u in urls)
             sleep_sec = sleep_min * 60
-            if expires_at:
-                remaining = max(0, int(expires_at - time.time()))
-                if remaining == 0:
+            if expires_at is not None:
+                remaining_f = expires_at - time.time()
+                if remaining_f <= 0:
                     continue
-                wait_sec = min(sleep_sec, remaining)
-                mins_left = round(remaining / 60, 1)
-                print(f"  Next ping in {round(wait_sec / 60, 1)}m (Time remaining in session: {mins_left}m). Press Ctrl+C to stop.\n")
+                wait_sec = min(sleep_sec, remaining_f)
             else:
                 wait_sec = sleep_sec
-                print(f"  Next ping in {sleep_min}m. Press Ctrl+C to stop.\n")
 
             time.sleep(wait_sec)
 
