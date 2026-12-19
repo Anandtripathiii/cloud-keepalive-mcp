@@ -41,8 +41,8 @@ Repository = "https://github.com/Anandtripathiii/cloud-keepalive-mcp"
 Issues = "https://github.com/Anandtripathiii/cloud-keepalive-mcp/issues"
 
 [project.scripts]
-cloud-keepalive-mcp = "server:run_mcp_server"
-cloud-keepalive = "server:main_cli"
+cloud-keepalive-mcp = "server:main"
+cloud-keepalive = "server:main"
 
 [tool.setuptools]
 py-modules = ["server"]

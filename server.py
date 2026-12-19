@@ -937,10 +937,12 @@ def main_cli():
     args = parser.parse_args()
 
     urls = _parse_url_inputs(args.target_urls) or None
+    invoked_as_mcp = os.path.basename(sys.argv[0]).lower().startswith("cloud-keepalive-mcp")
 
     # Determine mode:
-    # If explicitly asked for --mcp or if stdin is piped by an AI agent, run MCP server
-    if args.mcp or (not sys.stdin.isatty() and not urls and not args.once):
+    # Run MCP server if --mcp was passed, invoked as cloud-keepalive-mcp with no URL/once flags,
+    # or stdin is piped with no CLI target flags.
+    if args.mcp or (not urls and not args.once and (invoked_as_mcp or not sys.stdin.isatty())):
         run_mcp_server()
     else:
         if args.once:
@@ -953,6 +955,11 @@ def main_cli():
         )
 
 
-if __name__ == "__main__":
+def main():
+    """Standard package entry point for console scripts and uvx."""
     main_cli()
+
+
+if __name__ == "__main__":
+    main()
 

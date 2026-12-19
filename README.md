@@ -177,6 +177,24 @@ Then ask your AI in chat:
 - *"Pre-warm my deployment before I demo it."*
 - *"Generate my 24/7 cloud config so it stays awake when my PC is off."*
 
+<details>
+<summary>Manual local fallback (without <code>uvx</code>)</summary>
+
+If you cloned the repo and don't want to use `uvx`, point your MCP client to your Python executable and full path to `server.py`:
+
+```json
+{
+  "mcpServers": {
+    "cloud-keepalive": {
+      "command": "python",
+      "args": ["/full/path/to/cloud-keepalive-mcp/server.py", "--mcp"]
+    }
+  }
+}
+```
+
+</details>
+
 ---
 
 ## 💻 Standalone Mode (No AI Needed)
