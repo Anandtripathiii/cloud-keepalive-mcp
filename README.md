@@ -186,6 +186,7 @@ Don't use an AI assistant? Run CloudKeepAlive directly from your terminal or dou
 ```bash
 pip install cloud-keepalive-mcp
 cloud-keepalive https://my-backend.onrender.com --duration 4
+cloud-keepalive https://my-backend.onrender.com --once   # Quick one-time awake check
 ```
 *(Or clone the repo and double-click `run.bat` on Windows, run `bash run.sh` on Mac/Linux, or run `python server.py https://my-backend.onrender.com --duration 0.5`.)*
 

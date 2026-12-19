@@ -772,6 +772,41 @@ def format_cli_status_line(
     return f"{icon} {now_str}  {prefix}{result_part} | next in {interval_min} min | {stops_part}"
 
 
+def run_once_check(urls: list = None) -> int:
+    """Ping URL(s) once, report whether awake or waking from sleep, and exit."""
+    if not urls:
+        try:
+            raw_url = input("Enter deployment URL to check (e.g. https://my-app.onrender.com): ").strip()
+            if not raw_url:
+                print("Error: URL cannot be empty.")
+                return 1
+            urls = [u.strip() for u in raw_url.split(",") if u.strip()]
+        except (KeyboardInterrupt, EOFError):
+            print("\nExiting.")
+            return 1
+
+    all_ok = True
+    for url in urls:
+        res = execute_http_ping(url)
+        secs = res["latency_ms"] / 1000.0
+        if res["success"] and (res["cold_start_detected"] or secs >= 10.0):
+            print(
+                f"⚠️ {res['url']} answered (HTTP {res['status']}, {secs:.1f}s)"
+                " — slow reply suggests it was sleeping (now warm).",
+                flush=True,
+            )
+        elif res["success"]:
+            print(f"✅ {res['url']} is awake (HTTP {res['status']}, {secs:.1f}s).", flush=True)
+        else:
+            all_ok = False
+            print(
+                f"❌ {res['url']} failed ({res['error']}, {secs:.1f}s)"
+                " — check the URL (must start with https://) or verify the site is running.",
+                flush=True,
+            )
+    return 0 if all_ok else 1
+
+
 def run_cli_mode(
     urls: list = None,
     duration_hours: float = None,
@@ -884,15 +919,18 @@ def main_cli():
     parser.add_argument("--mcp", action="store_true", help="Force MCP JSON-RPC stdio mode")
     parser.add_argument("--duration", "-d", type=float, help="Duration in hours to keep awake")
     parser.add_argument("--interval", "-i", type=int, help="Ping interval in minutes")
+    parser.add_argument("--once", action="store_true", help="Ping once to check if the site is awake, then exit")
     parser.add_argument("--allow-sleep", action="store_true", help="Do not prevent the PC from sleeping when idle")
     args = parser.parse_args()
 
     # Determine mode:
     # If explicitly asked for --mcp or if stdin is piped by an AI agent, run MCP server
-    if args.mcp or (not sys.stdin.isatty() and not args.target_url):
+    if args.mcp or (not sys.stdin.isatty() and not args.target_url and not args.once):
         run_mcp_server()
     else:
         urls = [u.strip() for u in args.target_url.split(",") if u.strip()] if args.target_url else None
+        if args.once:
+            raise SystemExit(run_once_check(urls))
         run_cli_mode(
             urls=urls,
             duration_hours=args.duration,
