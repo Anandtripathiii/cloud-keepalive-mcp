@@ -579,6 +579,7 @@
         <span>CloudKeepAlive MCP</span>
       </a>
       <div class="nav-links">
+        <a href="#whats-new" class="hide-mobile">What's New</a>
         <a href="#install" class="hide-mobile">Install</a>
         <a href="#generator" class="hide-mobile">Generator</a>
         <a href="#platforms" class="hide-mobile">Platforms</a>
@@ -619,6 +620,52 @@
       </div>
     </section>
 
+    <!-- What's New -->
+    <section id="whats-new">
+      <div class="section-head">
+        <h2>What's New</h2>
+        <p>Recent CLI, launcher, alerting, and Windows console upgrades included in v1.0.4 and latest <code>server.py</code>.</p>
+      </div>
+      <div class="cards" style="margin-bottom: 16px;">
+        <div class="card">
+          <h3>Live 1-Second Countdown</h3>
+          <p>Updates one clean status line every second in interactive terminals and stays silent in piped CI logs.</p>
+        </div>
+        <div class="card">
+          <h3>Smart Duration Units</h3>
+          <p>Pass <code>--duration</code> as <code>90s</code>, <code>30m</code>, <code>4h</code>, <code>2d</code>, or plain hours, with adaptive time display down to the second.</p>
+        </div>
+        <div class="card">
+          <h3>Plain ASCII Output</h3>
+          <p>Uses clean <code>[ OK ]</code>, <code>[FAIL]</code>, <code>[ !! ]</code>, and <code>[ .. ]</code> markers with no emojis so Windows terminals render cleanly.</p>
+        </div>
+        <div class="card">
+          <h3>Quick <code>--once</code> Check</h3>
+          <p>Ping a site once and exit right away to verify if it is awake, waking from sleep, or unreachable.</p>
+        </div>
+        <div class="card">
+          <h3>Multiple URLs in One Run</h3>
+          <p>Pass space- or comma-separated deployment URLs together and ping them at the shortest safe interval.</p>
+        </div>
+        <div class="card">
+          <h3>Discord Failure Alerts &amp; Launchers</h3>
+          <p>Set <code>CLOUDKEEPALIVE_DISCORD</code> for an alert after 3 failed pings, or start fast with <code>run.bat</code> and <code>run.sh</code>.</p>
+        </div>
+      </div>
+      <div class="panel" style="padding: 22px;">
+        <div class="out-label">Quick Examples &amp; Real Terminal Output</div>
+        <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button>cloud-keepalive https://your-app.onrender.com --duration 30m
+cloud-keepalive https://your-app.onrender.com --once
+cloud-keepalive https://api.onrender.com https://web.fly.dev --duration 4h
+
+=================================================================
+ CLOUDKEEPALIVE - Standalone Keep-Alive &amp; Anti-Cold-Start Guard
+=================================================================
+[ OK ] 14:10:02  ping OK (200, 0.4s) | next in 10m 00s | stops in 29m 59s
+[ .. ] next ping in 09m 42s | running 00m 18s | stops in 29m 42s</div>
+      </div>
+    </section>
+
     <!-- Install Section -->
     <section id="install">
       <div class="section-head">
@@ -655,8 +702,10 @@
           </div>
           <div id="tab-cli" class="tab-pane" style="display:none;">
             <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button>pip install cloud-keepalive-mcp
-cloud-keepalive https://your-app.onrender.com --duration 4</div>
-            <p class="tab-note">Automatically detects Render/Glitch/Fly.io intervals, stops after 4 hours to protect your 750h free quota, and keeps your PC from idle-sleeping during the session.</p>
+cloud-keepalive https://your-app.onrender.com --duration 30m
+cloud-keepalive https://api.onrender.com https://web.fly.dev --duration 4h
+cloud-keepalive https://your-app.onrender.com --once</div>
+            <p class="tab-note">Supports <code>s/m/h/d</code> durations, multi-URL runs, quick <code>--once</code> checks, ASCII live countdowns, optional <code>CLOUDKEEPALIVE_DISCORD</code> failure alerts, and one-click <code>run.bat</code> (Windows) / <code>bash run.sh</code> (Mac &amp; Linux) launchers.</p>
           </div>
           <div id="tab-cloud" class="tab-pane" style="display:none;">
             <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button># 1. Fork https://github.com/Anandtripathiii/cloud-keepalive-mcp
@@ -681,12 +730,14 @@ cloud-keepalive https://your-app.onrender.com --duration 4</div>
             <input id="gen-url" class="input" type="url" value="https://my-api.onrender.com" placeholder="https://my-app.onrender.com" oninput="updateGenerator()" />
           </div>
           <div class="field">
-            <label for="gen-hours">Session Hours (Quota Guard)</label>
+            <label for="gen-hours">Duration (Quota Guard: s / m / h / d)</label>
             <select id="gen-hours" class="input" onchange="updateGenerator()">
-              <option value="0.5">0.5 hours (30 min test)</option>
-              <option value="2">2 hours (Coding)</option>
-              <option value="4" selected>4 hours (Demo / Pitch)</option>
-              <option value="8">8 hours (Full day)</option>
+              <option value="90s">90s (Quick check)</option>
+              <option value="30m">30m (Short test)</option>
+              <option value="2h">2h (Coding session)</option>
+              <option value="4h" selected>4h (Demo / Pitch)</option>
+              <option value="8h">8h (Full day)</option>
+              <option value="2d">2d (Weekend event)</option>
               <option value="all">Continuous (24/7)</option>
             </select>
           </div>
@@ -698,8 +749,12 @@ cloud-keepalive https://your-app.onrender.com --duration 4</div>
             <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><span id="out-prompt"></span></div>
           </div>
           <div>
-            <div class="out-label">Terminal CLI Command (Standalone)</div>
+            <div class="out-label">Terminal CLI Command (Supports multiple URLs &amp; s/m/h/d units)</div>
             <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><span id="out-cli"></span></div>
+          </div>
+          <div>
+            <div class="out-label">Quick One-Time Awake Check (--once)</div>
+            <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><span id="out-once"></span></div>
           </div>
         </div>
       </div>
@@ -899,7 +954,7 @@ cloud-keepalive https://your-app.onrender.com --duration 4</div>
         </details>
         <details>
           <summary>Will it exhaust my 750 free monthly Render hours?</summary>
-          <p>No if you use quota protection. Passing <code>--duration 4</code> (or <code>duration_hours: 4</code> in AI chat) automatically stops pinging when your session finishes, preserving your 750 free instance hours across multiple services.</p>
+          <p>No if you use quota protection. Passing <code>--duration 30m</code> or <code>--duration 4h</code> (supports <code>s</code>, <code>m</code>, <code>h</code>, <code>d</code>, or plain hours; <code>duration_hours</code> in AI chat) automatically stops pinging when your session ends, showing a live second-by-second countdown and preserving your 750 free instance hours.</p>
         </details>
         <details>
           <summary>Does CloudKeepAlive work with FastAPI, Express, Node.js, Flask, Django, Next.js, or bots?</summary>
@@ -919,7 +974,7 @@ cloud-keepalive https://your-app.onrender.com --duration 4</div>
         </details>
         <details>
           <summary>Can I use CloudKeepAlive without an AI client or MCP?</summary>
-          <p>Yes. Run <code>pip install cloud-keepalive-mcp</code> and execute <code>cloud-keepalive https://your-app.onrender.com --duration 4</code> in any terminal.</p>
+          <p>Yes. Install with <code>pip install cloud-keepalive-mcp</code> (or double-click <code>run.bat</code> on Windows / run <code>bash run.sh</code> on Mac and Linux). You can pass multiple URLs at once, test quickly with <code>--once</code>, use <code>90s</code> / <code>30m</code> / <code>4h</code> / <code>2d</code> durations with clean ASCII live timers (<code>[ OK ]</code> / <code>[FAIL]</code>), and set <code>CLOUDKEEPALIVE_DISCORD</code> for failure alerts.</p>
         </details>
         <details>
           <summary>What happens if my laptop goes to sleep while running locally?</summary>
@@ -995,28 +1050,39 @@ cloud-keepalive https://your-app.onrender.com --duration 4</div>
     function updateGenerator() {
       const raw = document.getElementById("gen-url").value.trim() || "https://my-api.onrender.com";
       const url = /^https?:\/\//i.test(raw) ? raw : "https://" + raw;
-      const hours = document.getElementById("gen-hours").value;
+      const dur = document.getElementById("gen-hours").value;
       const lower = url.toLowerCase();
       const match = PLATFORMS.find((p) => lower.includes(p.domain)) || {
         name: "Custom Cloud",
         sleep: 15,
         ping: 10
       };
+      const promptLabels = {
+        "90s": "90 seconds",
+        "30m": "30 minutes",
+        "2h": "2 hours",
+        "4h": "4 hours",
+        "8h": "8 hours",
+        "2d": "2 days"
+      };
 
       document.getElementById("gen-detected").textContent =
         `Detected: ${match.name} — Idle sleep at ${match.sleep} min · Recommended ping every ${match.ping} min`;
 
-      if (hours === "all") {
+      if (dur === "all") {
         document.getElementById("out-prompt").textContent =
           `Keep ${url} awake continuously using cloud-keepalive.`;
         document.getElementById("out-cli").textContent =
-          `cloud-keepalive ${url} --interval ${match.ping}`;
+          `cloud-keepalive ${url} --duration all --interval ${match.ping}`;
       } else {
+        const label = promptLabels[dur] || dur;
         document.getElementById("out-prompt").textContent =
-          `Keep ${url} awake for ${hours} hours using cloud-keepalive.`;
+          `Keep ${url} awake for ${label} using cloud-keepalive.`;
         document.getElementById("out-cli").textContent =
-          `cloud-keepalive ${url} --duration ${hours} --interval ${match.ping}`;
+          `cloud-keepalive ${url} --duration ${dur} --interval ${match.ping}`;
       }
+      document.getElementById("out-once").textContent =
+        `cloud-keepalive ${url} --once`;
     }
 
     updateGenerator();
