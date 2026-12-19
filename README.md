@@ -187,7 +187,7 @@ Don't use an AI assistant? Run CloudKeepAlive directly from your terminal or dou
 pip install cloud-keepalive-mcp
 cloud-keepalive https://my-backend.onrender.com --duration 4
 ```
-*(Or clone the repo and double-click `run.bat` on Windows, or run `python server.py https://my-backend.onrender.com --duration 0.5`.)*
+*(Or clone the repo and double-click `run.bat` on Windows, run `bash run.sh` on Mac/Linux, or run `python server.py https://my-backend.onrender.com --duration 0.5`.)*
 
 - **Auto PC Idle-Sleep Lock:** While running locally, CloudKeepAlive automatically prevents Windows, macOS, and Linux from entering **idle sleep** so pings never stop when you step away (your display can still dim/turn off). Pass `--allow-sleep` to disable.
 
