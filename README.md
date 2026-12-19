@@ -43,6 +43,22 @@
 
 ---
 
+## 🧭 Which way should I use?
+
+| I want to... | Use |
+| :--- | :--- |
+| Just try it on my PC right now (no AI needed) | [Standalone CLI / Launcher](#-standalone-mode-no-ai-needed) |
+| Ask my AI (VS Code, Cursor, Claude, Antigravity) to do it | [One-Line MCP Install](#-one-line-install-no-repo-clone-needed) |
+| Keep my site awake even when my PC is OFF | [24/7 Cloud Mode](#-247-cloud-mode-runs-even-when-your-pc-is-off) |
+
+**Fastest start (30 seconds):**
+
+```bash
+python server.py https://my-backend.onrender.com --duration 4
+```
+
+---
+
 ## ⚡ One-Line Install (No Repo Clone Needed)
 
 Prerequisite: [`uv`](https://docs.astral.sh/uv/) installed (`powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"` on Windows, or `curl -LsSf https://astral.sh/uv/install.sh | sh` on macOS/Linux).
