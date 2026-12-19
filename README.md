@@ -210,7 +210,7 @@ cloud-keepalive https://my-backend.onrender.com --once   # Quick one-time awake 
 *(Or clone the repo and double-click `run.bat` on Windows, run `bash run.sh` on Mac/Linux, or run `python server.py https://my-backend.onrender.com --duration 0.5`.)*
 
 - **Auto PC Idle-Sleep Lock:** While running locally, CloudKeepAlive automatically prevents Windows, macOS, and Linux from entering **idle sleep** so pings never stop when you step away (your display can still dim/turn off). Pass `--allow-sleep` to disable.
-- **Optional Discord Alerts (`CLOUDKEEPALIVE_DISCORD`):** Set the `CLOUDKEEPALIVE_DISCORD` environment variable to a Discord webhook URL to receive a single alert after 3 consecutive failed pings (and a recovery notice when the deployment comes back up). Keep your webhook URL private — never save it inside repo files or commit it to Git.
+- **Optional Discord Alerts (`CLOUDKEEPALIVE_DISCORD`):** Set the `CLOUDKEEPALIVE_DISCORD` environment variable to a Discord webhook URL to receive a single alert after 3 consecutive failed pings (and a recovery notice when the deployment comes back up). Run `cloud-keepalive --test-alert` to send one test message. Keep your webhook URL private — never save it inside repo files or commit it to Git.
 
 ---
 
@@ -222,6 +222,8 @@ Local stdio/CLI mode stops if your PC shuts down or closes your editor. For **24
 1. Fork this repo.
 2. Add your URL(s) to [`sites.txt`](sites.txt) (or set GitHub Repo Secret/Variable `CLOUDKEEPALIVE_URLS`).
 3. Enable [`.github/workflows/keep_alive.yml`](.github/workflows/keep_alive.yml) in the **Actions** tab (runs on a `*/5 * * * *` schedule).
+
+Add a Secret named `CLOUDKEEPALIVE_DISCORD` to get alerts. Cloud mode sends an alert only when 3 tries in a row fail, and has no recovery message.
 
 > **Good to know**
 > - GitHub may run the schedule a few minutes late under queue load. This is normal.

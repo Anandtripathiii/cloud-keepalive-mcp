@@ -711,7 +711,7 @@ cloud-keepalive https://your-app.onrender.com --once</div>
             <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button># 1. Fork https://github.com/Anandtripathiii/cloud-keepalive-mcp
 # 2. Paste your public URL in sites.txt (or set secret CLOUDKEEPALIVE_URLS)
 # 3. Enable "CloudKeepAlive 24/7 Pinger" in GitHub Actions (pings every 5m)</div>
-            <p class="tab-note">Need exact-minute edge execution? Deploy the included <code>cloudflare-worker.js</code> on Cloudflare Workers (100,000 free requests/day).</p>
+            <p class="tab-note">Add a Secret named <code>CLOUDKEEPALIVE_DISCORD</code> to get alerts. Cloud mode sends an alert only when 3 tries in a row fail, and has no recovery message. Need exact-minute edge execution? Deploy the included <code>cloudflare-worker.js</code> on Cloudflare Workers (100,000 free requests/day).</p>
           </div>
         </div>
       </div>
@@ -982,7 +982,7 @@ cloud-keepalive https://your-app.onrender.com --once</div>
         </details>
         <details>
           <summary>How do I keep my site awake 24/7 when my PC is completely turned off?</summary>
-          <p>Use the included <strong>GitHub Actions workflow</strong> (<code>.github/workflows/keep_alive.yml</code> + <code>sites.txt</code>) or <strong>Cloudflare Worker</strong> (<code>cloudflare-worker.js</code>) in the repository for 100% free 24/7 cloud pinging.</p>
+          <p>Use the included <strong>GitHub Actions workflow</strong> (<code>.github/workflows/keep_alive.yml</code> + <code>sites.txt</code>) or <strong>Cloudflare Worker</strong> (<code>cloudflare-worker.js</code>) in the repository for 100% free 24/7 cloud pinging. Add a Secret named <code>CLOUDKEEPALIVE_DISCORD</code> to get alerts. Cloud mode sends an alert only when 3 tries in a row fail, and has no recovery message.</p>
         </details>
       </div>
     </section>

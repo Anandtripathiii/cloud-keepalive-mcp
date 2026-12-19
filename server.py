@@ -37,6 +37,7 @@ if hasattr(sys.stdout, "reconfigure"):
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 STORAGE_FILE = os.path.join(BASE_DIR, "watched_sites.json")
 OK, FAIL, WARN, INFO = "[ OK ]", "[FAIL]", "[ !! ]", "[ .. ]"
+FAILURE_ALERT_THRESHOLD = 3
 
 
 def log_debug(msg: str):
@@ -179,15 +180,18 @@ def send_discord_alert(webhook_url: str, text: str) -> bool:
     try:
         with urllib.request.urlopen(req, timeout=10) as res:
             return 200 <= res.status < 300
+    except urllib.error.HTTPError as e:
+        log_debug(f"Failed to send Discord alert: HTTP {e.code}")
+        return False
     except Exception as e:
-        log_debug(f"Failed to send Discord alert: {e}")
+        log_debug(f"Failed to send Discord alert: {type(e).__name__}")
         return False
 
 
 class FailureAlertTracker:
     """Tracks consecutive ping failures per URL and triggers once at threshold until recovery."""
 
-    def __init__(self, threshold: int = 3):
+    def __init__(self, threshold: int = FAILURE_ALERT_THRESHOLD):
         self.threshold = threshold
         self.consecutive_failures = {}
         self.alerted = set()
@@ -917,6 +921,80 @@ def run_once_check(urls: list = None) -> int:
     return 0 if all_ok else 1
 
 
+def run_test_alert() -> int:
+    """Send one test Discord webhook alert using CLOUDKEEPALIVE_DISCORD and exit."""
+    discord_webhook = os.environ.get("CLOUDKEEPALIVE_DISCORD", "").strip()
+    if not discord_webhook:
+        print(
+            f"{FAIL} CLOUDKEEPALIVE_DISCORD environment variable is not set."
+            " Set it and run again with --test-alert.",
+            flush=True,
+        )
+        return 1
+
+    sent = send_discord_alert(
+        discord_webhook,
+        f"{OK} CloudKeepAlive Test Alert: Discord webhook notification is configured and working.",
+    )
+    if sent:
+        print(f"{OK} Test Discord alert sent successfully.", flush=True)
+        return 0
+
+    print(f"{FAIL} Could not send test Discord alert (check CLOUDKEEPALIVE_DISCORD and network).", flush=True)
+    return 1
+
+
+def run_workflow_mode(
+    urls: list,
+    retry_delay_sec: int = 20,
+    threshold: int = FAILURE_ALERT_THRESHOLD,
+) -> int:
+    """Single-run GitHub Actions workflow check: retry failed pings and alert only if all fail."""
+    if not urls:
+        print("No URLs provided for workflow mode.", flush=True)
+        return 0
+
+    discord_webhook = os.environ.get("CLOUDKEEPALIVE_DISCORD", "").strip()
+    if discord_webhook:
+        print(f"{INFO} Discord alerts enabled via CLOUDKEEPALIVE_DISCORD (threshold: {threshold} failed tries).", flush=True)
+
+    for url in urls:
+        print("-" * 40, flush=True)
+        print(f"Sending keep-alive ping to: {url}", flush=True)
+        last_res = None
+        succeeded = False
+
+        for attempt in range(1, threshold + 1):
+            last_res = execute_http_ping(url)
+            secs = last_res["latency_ms"] / 1000.0
+            if last_res["success"]:
+                print(
+                    f"{OK} {url} responded (HTTP {last_res['status']}, {secs:.1f}s) on attempt {attempt}/{threshold}.",
+                    flush=True,
+                )
+                succeeded = True
+                break
+
+            print(
+                f"{FAIL} {url} failed attempt {attempt}/{threshold} ({last_res['error']}, {secs:.1f}s).",
+                flush=True,
+            )
+            if attempt < threshold and retry_delay_sec > 0:
+                print(f"{INFO} Retrying in {retry_delay_sec}s...", flush=True)
+                time.sleep(retry_delay_sec)
+
+        if not succeeded and discord_webhook and last_res is not None:
+            sent = send_discord_alert(
+                discord_webhook,
+                f"{WARN} CloudKeepAlive Cloud Alert: {url} failed {threshold} attempts in a row "
+                f"(last error: {last_res.get('error')}).",
+            )
+            if sent:
+                print(f"  [Alert] Sent Discord failure alert for {url}.", flush=True)
+
+    return 0
+
+
 def run_cli_mode(
     urls: list = None,
     duration_hours: float = None,
@@ -959,7 +1037,7 @@ def run_cli_mode(
     inhibitor = SleepInhibitor()
     wake_locked = False if allow_sleep else inhibitor.acquire()
     discord_webhook = os.environ.get("CLOUDKEEPALIVE_DISCORD", "").strip()
-    alert_tracker = FailureAlertTracker(threshold=3)
+    alert_tracker = FailureAlertTracker(threshold=FAILURE_ALERT_THRESHOLD)
 
     print("\n" + "-" * 65)
     for url in urls:
@@ -1048,8 +1126,13 @@ def main_cli():
     parser.add_argument("--duration", "-d", type=str, help="Duration to keep awake (e.g. 90s, 30m, 4h, 2d; plain number = hours)")
     parser.add_argument("--interval", "-i", type=int, help="Ping interval in minutes")
     parser.add_argument("--once", action="store_true", help="Ping once to check if the site is awake, then exit")
+    parser.add_argument("--workflow", action="store_true", help="Run single GitHub Actions workflow check with 3 retries (20s pause) and alert only if all fail")
+    parser.add_argument("--test-alert", action="store_true", help="Send one test Discord alert via CLOUDKEEPALIVE_DISCORD and exit")
     parser.add_argument("--allow-sleep", action="store_true", help="Do not prevent the PC from sleeping when idle")
     args = parser.parse_args()
+
+    if args.test_alert:
+        raise SystemExit(run_test_alert())
 
     duration_sec = None
     if args.duration is not None:
@@ -1065,11 +1148,13 @@ def main_cli():
     invoked_as_mcp = os.path.basename(sys.argv[0]).lower().startswith("cloud-keepalive-mcp")
 
     # Determine mode:
-    # Run MCP server if --mcp was passed, invoked as cloud-keepalive-mcp with no URL/once flags,
+    # Run MCP server if --mcp was passed, invoked as cloud-keepalive-mcp with no URL/once/workflow flags,
     # or stdin is piped with no CLI target flags.
-    if args.mcp or (not urls and not args.once and (invoked_as_mcp or not sys.stdin.isatty())):
+    if args.mcp or (not urls and not args.once and not args.workflow and (invoked_as_mcp or not sys.stdin.isatty())):
         run_mcp_server()
     else:
+        if args.workflow:
+            raise SystemExit(run_workflow_mode(urls))
         if args.once:
             raise SystemExit(run_once_check(urls))
         run_cli_mode(

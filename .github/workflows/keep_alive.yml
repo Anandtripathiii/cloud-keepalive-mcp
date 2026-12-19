@@ -24,6 +24,7 @@ jobs:
         env:
           SECRET_URLS: ${{ secrets.CLOUDKEEPALIVE_URLS }}
           VAR_URLS: ${{ vars.CLOUDKEEPALIVE_URLS }}
+          CLOUDKEEPALIVE_DISCORD: ${{ secrets.CLOUDKEEPALIVE_DISCORD }}
         run: |
           URLS=""
 
@@ -52,14 +53,4 @@ jobs:
             exit 0
           fi
 
-          for URL in $CLEAN_URLS; do
-            echo "----------------------------------------"
-            echo "Sending keep-alive ping to: $URL"
-            HTTP_STATUS=$(curl -s -L -o /dev/null -w "%{http_code}" --max-time 90 "$URL" || echo "FAILED")
-            echo "Response Status: $HTTP_STATUS"
-            if [ "$HTTP_STATUS" != "FAILED" ] && [ "$HTTP_STATUS" != "000" ]; then
-              echo "OK: Inbound traffic registered! Sleep timer reset."
-            else
-              echo "WARN: Ping timed out or failed, will retry next cycle."
-            fi
-          done
+          python3 server.py --workflow $CLEAN_URLS
