@@ -11,6 +11,7 @@ Requires ZERO external pip packages (uses Python Standard Library only).
 """
 
 import os
+import re
 import sys
 import json
 import time
@@ -798,15 +799,27 @@ def run_mcp_server():
         manager.inhibitor.release()
 
 
-def _fmt_timer_clock(seconds: float, include_hours: bool = True, pad_hours: bool = True) -> str:
-    """Format seconds as MMm SSs or HHh MMm SSs for countdown lines."""
+def parse_duration(text) -> int:
+    """Parse '90s', '30m', '4h', '2d' into seconds. Plain numbers mean hours."""
+    m = re.fullmatch(r"(\d+(?:\.\d+)?)([smhd]?)", str(text).strip().lower())
+    if not m:
+        raise ValueError("Invalid duration. Use a number with s, m, h or d. Examples: 90s, 30m, 4h, 2d")
+    value, unit = float(m.group(1)), m.group(2) or "h"
+    secs = value * {"s": 1, "m": 60, "h": 3600, "d": 86400}[unit]
+    return int(round(secs)) if secs >= 1 or secs == 0 else 1
+
+
+def fmt(seconds: float) -> str:
+    """Format seconds adaptively: 'MMm SSs', 'Hh MMm SSs', or 'Dd HHh MMm SSs'."""
     total = max(0, int(seconds))
-    h, rem = divmod(total, 3600)
+    d, rem = divmod(total, 86400)
+    h, rem = divmod(rem, 3600)
     m, s = divmod(rem, 60)
-    if not include_hours and h == 0:
-        return f"{m:02d}m {s:02d}s"
-    h_str = f"{h:02d}" if pad_hours else f"{h}"
-    return f"{h_str}h {m:02d}m {s:02d}s"
+    if d:
+        return f"{d}d {h:02d}h {m:02d}m {s:02d}s"
+    if h:
+        return f"{h}h {m:02d}m {s:02d}s"
+    return f"{m:02d}m {s:02d}s"
 
 
 def wait_with_timer(interval_sec: float, started_at: float, expires_at: float = None):
@@ -822,12 +835,9 @@ def wait_with_timer(interval_sec: float, started_at: float, expires_at: float = 
                 break
 
             if live:
-                next_str = _fmt_timer_clock(next_at - now, include_hours=False)
-                run_str = _fmt_timer_clock(now - started_at, include_hours=True, pad_hours=True)
-                if expires_at is not None:
-                    stops_str = _fmt_timer_clock(expires_at - now, include_hours=True, pad_hours=False)
-                else:
-                    stops_str = "continuous"
+                next_str = fmt(next_at - now)
+                run_str = fmt(now - started_at)
+                stops_str = fmt(expires_at - now) if expires_at is not None else "continuous"
                 line = f"{INFO} next ping in {next_str} | running {run_str} | stops in {stops_str}"
                 sys.stdout.write("\r" + line[:79].ljust(79))
                 sys.stdout.flush()
@@ -865,14 +875,11 @@ def format_cli_status_line(
         )
 
     if expires_at is not None:
-        rem_sec = max(0, int(expires_at - time.time()))
-        hrs, rem = divmod(rem_sec, 3600)
-        mins = rem // 60
-        stops_part = f"stops in {hrs}h {mins}m"
+        stops_part = f"stops in {fmt(expires_at - time.time())}"
     else:
         stops_part = "continuous (Ctrl+C to stop)"
 
-    return f"{icon} {now_str}  {prefix}{result_part} | next in {interval_min} min | {stops_part}"
+    return f"{icon} {now_str}  {prefix}{result_part} | next in {fmt(interval_min * 60)} | {stops_part}"
 
 
 def run_once_check(urls: list = None) -> int:
@@ -915,6 +922,7 @@ def run_cli_mode(
     duration_hours: float = None,
     interval_min: int = None,
     allow_sleep: bool = False,
+    duration_sec: int = None,
 ):
     """Standalone CLI runner for humans using free tools or without AI."""
     print("\n" + "=" * 65)
@@ -933,17 +941,20 @@ def run_cli_mode(
             print("\nExiting.")
             return
 
-    if duration_hours is None:
+    if duration_sec is None and duration_hours is not None:
+        duration_sec = parse_duration(duration_hours)
+
+    if duration_sec is None:
         try:
-            raw_dur = input("Keep awake duration in hours (e.g. 4 for demo/work, or 'all' for continuous) [default: 4]: ").strip()
+            raw_dur = input("Keep awake duration (e.g. 90s, 30m, 4h, 2d, or 'all') [default: 4h]: ").strip()
             if raw_dur.lower() in ("all", "unlimited", "0"):
-                duration_hours = None
+                duration_sec = 0
             elif raw_dur:
-                duration_hours = float(raw_dur)
+                duration_sec = parse_duration(raw_dur)
             else:
-                duration_hours = 4.0
+                duration_sec = 4 * 3600
         except (ValueError, KeyboardInterrupt, EOFError):
-            duration_hours = 4.0
+            duration_sec = 4 * 3600
 
     inhibitor = SleepInhibitor()
     wake_locked = False if allow_sleep else inhibitor.acquire()
@@ -954,7 +965,7 @@ def run_cli_mode(
     for url in urls:
         plat = detect_platform_info(url)
         int_m = interval_min or plat["recommended_interval_min"]
-        dur_str = f"{duration_hours} hour(s)" if duration_hours else "Continuous (24/7)"
+        dur_str = fmt(duration_sec) if duration_sec else "Continuous (24/7)"
         print(f" Target   : {url}")
         print(f" Platform : {plat['name']} (Idle sleep threshold: {plat['idle_sleep_min']}m)")
         print(f" Interval : Every {int_m} minutes")
@@ -970,7 +981,7 @@ def run_cli_mode(
     print("-" * 65 + "\n")
 
     start_time = time.time()
-    expires_at = (start_time + (duration_hours * 3600)) if duration_hours else None
+    expires_at = (start_time + duration_sec) if duration_sec else None
     ping_count = 0
 
     try:
@@ -978,7 +989,7 @@ def run_cli_mode(
             now = time.time()
             if expires_at and now >= expires_at:
                 print("\n" + "=" * 65)
-                print(f" [Quota Guard] Completed {duration_hours}h session!")
+                print(f" [Quota Guard] Completed {fmt(duration_sec)} session!")
                 print(" Your site was kept awake without wasting monthly free-tier hours.")
                 print("=" * 65 + "\n")
                 break
@@ -1034,11 +1045,21 @@ def main_cli():
     parser = argparse.ArgumentParser(description="CloudKeepAlive - Universal Keep-Alive & Anti-Cold-Start Guard")
     parser.add_argument("target_urls", nargs="*", metavar="URL", help="One or more deployment URLs to keep awake (optional)")
     parser.add_argument("--mcp", action="store_true", help="Force MCP JSON-RPC stdio mode")
-    parser.add_argument("--duration", "-d", type=float, help="Duration in hours to keep awake")
+    parser.add_argument("--duration", "-d", type=str, help="Duration to keep awake (e.g. 90s, 30m, 4h, 2d; plain number = hours)")
     parser.add_argument("--interval", "-i", type=int, help="Ping interval in minutes")
     parser.add_argument("--once", action="store_true", help="Ping once to check if the site is awake, then exit")
     parser.add_argument("--allow-sleep", action="store_true", help="Do not prevent the PC from sleeping when idle")
     args = parser.parse_args()
+
+    duration_sec = None
+    if args.duration is not None:
+        if args.duration.strip().lower() in ("all", "unlimited", "0"):
+            duration_sec = 0
+        else:
+            try:
+                duration_sec = parse_duration(args.duration)
+            except ValueError as e:
+                parser.error(str(e))
 
     urls = _parse_url_inputs(args.target_urls) or None
     invoked_as_mcp = os.path.basename(sys.argv[0]).lower().startswith("cloud-keepalive-mcp")
@@ -1053,9 +1074,9 @@ def main_cli():
             raise SystemExit(run_once_check(urls))
         run_cli_mode(
             urls=urls,
-            duration_hours=args.duration,
             interval_min=args.interval,
             allow_sleep=args.allow_sleep,
+            duration_sec=duration_sec,
         )
 
 
