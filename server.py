@@ -35,6 +35,7 @@ if hasattr(sys.stdout, "reconfigure"):
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 STORAGE_FILE = os.path.join(BASE_DIR, "watched_sites.json")
+OK, FAIL, WARN, INFO = "[ OK ]", "[FAIL]", "[ !! ]", "[ .. ]"
 
 
 def log_debug(msg: str):
@@ -199,7 +200,7 @@ class FailureAlertTracker:
                 if webhook_url:
                     send_discord_alert(
                         webhook_url,
-                        f"✅ CloudKeepAlive Recovery: {url} is back online (HTTP {res.get('status')}).",
+                        f"{OK} CloudKeepAlive Recovery: {url} is back online (HTTP {res.get('status')}).",
                     )
                 return "recovered"
             return ""
@@ -211,7 +212,7 @@ class FailureAlertTracker:
             if webhook_url:
                 send_discord_alert(
                     webhook_url,
-                    f"🚨 CloudKeepAlive Alert: {url} failed {count} consecutive pings "
+                    f"{WARN} CloudKeepAlive Alert: {url} failed {count} consecutive pings "
                     f"(last error: {res.get('error')}).",
                 )
             return "alerted"
@@ -812,14 +813,14 @@ def format_cli_status_line(
     prefix = f"[{target_tag or url}] " if show_url else ""
 
     if res["success"]:
-        icon = "✅"
+        icon = OK
         cold = " [COLD BOOT WOKE UP!]" if res["cold_start_detected"] else ""
         result_part = f"ping OK ({res['status']}, {secs:.1f}s){cold}"
     else:
-        icon = "❌"
+        icon = FAIL
         result_part = (
             f"ping FAILED ({res['error']}, {secs:.1f}s)"
-            " — Check URL (must start with https://) or verify site is up"
+            " - Check URL (must start with https://) or verify site is up"
         )
 
     if expires_at is not None:
@@ -852,17 +853,17 @@ def run_once_check(urls: list = None) -> int:
         secs = res["latency_ms"] / 1000.0
         if res["success"] and (res["cold_start_detected"] or secs >= 10.0):
             print(
-                f"⚠️ {res['url']} answered (HTTP {res['status']}, {secs:.1f}s)"
-                " — slow reply suggests it was sleeping (now warm).",
+                f"{WARN} {res['url']} answered (HTTP {res['status']}, {secs:.1f}s)"
+                " - slow reply suggests it was sleeping (now warm).",
                 flush=True,
             )
         elif res["success"]:
-            print(f"✅ {res['url']} is awake (HTTP {res['status']}, {secs:.1f}s).", flush=True)
+            print(f"{OK} {res['url']} is awake (HTTP {res['status']}, {secs:.1f}s).", flush=True)
         else:
             all_ok = False
             print(
-                f"❌ {res['url']} failed ({res['error']}, {secs:.1f}s)"
-                " — check the URL (must start with https://) or verify the site is running.",
+                f"{FAIL} {res['url']} failed ({res['error']}, {secs:.1f}s)"
+                " - check the URL (must start with https://) or verify the site is running.",
                 flush=True,
             )
     return 0 if all_ok else 1
@@ -876,7 +877,7 @@ def run_cli_mode(
 ):
     """Standalone CLI runner for humans using free tools or without AI."""
     print("\n" + "=" * 65)
-    print(" 🛡️  CLOUDKEEPALIVE — Standalone Keep-Alive & Anti-Cold-Start Guard")
+    print(" CLOUDKEEPALIVE - Standalone Keep-Alive & Anti-Cold-Start Guard")
     print(" (Zero-setup keep-alive for Render, Fly.io, Glitch, Koyeb, etc.)")
     print("=" * 65 + "\n")
 
