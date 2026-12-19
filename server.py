@@ -748,7 +748,9 @@ def format_cli_status_line(
     """Format a single concise live status line for CLI output."""
     secs = res["latency_ms"] / 1000.0
     now_str = datetime.now().strftime("%H:%M:%S")
-    prefix = f"[{urlparse(url).netloc or url}] " if show_url else ""
+    parsed = urlparse(url)
+    target_tag = parsed.netloc + (parsed.path if parsed.path not in ("", "/") else "")
+    prefix = f"[{target_tag or url}] " if show_url else ""
 
     if res["success"]:
         icon = "✅"
@@ -911,11 +913,22 @@ def run_cli_mode(
             print("[CloudKeepAlive] PC idle-sleep prevention released. Normal power settings restored.")
 
 
+def _parse_url_inputs(raw_items: list) -> list:
+    """Split space- or comma-separated deployment URL inputs cleanly."""
+    urls = []
+    for item in raw_items or []:
+        for part in str(item).replace(",", " ").split():
+            cleaned = part.strip()
+            if cleaned and cleaned not in urls:
+                urls.append(cleaned)
+    return urls
+
+
 def main_cli():
     """Entry point for CLI and console script invocations."""
     import argparse
     parser = argparse.ArgumentParser(description="CloudKeepAlive - Universal Keep-Alive & Anti-Cold-Start Guard")
-    parser.add_argument("target_url", nargs="?", help="URL to keep awake (optional)")
+    parser.add_argument("target_urls", nargs="*", metavar="URL", help="One or more deployment URLs to keep awake (optional)")
     parser.add_argument("--mcp", action="store_true", help="Force MCP JSON-RPC stdio mode")
     parser.add_argument("--duration", "-d", type=float, help="Duration in hours to keep awake")
     parser.add_argument("--interval", "-i", type=int, help="Ping interval in minutes")
@@ -923,12 +936,13 @@ def main_cli():
     parser.add_argument("--allow-sleep", action="store_true", help="Do not prevent the PC from sleeping when idle")
     args = parser.parse_args()
 
+    urls = _parse_url_inputs(args.target_urls) or None
+
     # Determine mode:
     # If explicitly asked for --mcp or if stdin is piped by an AI agent, run MCP server
-    if args.mcp or (not sys.stdin.isatty() and not args.target_url and not args.once):
+    if args.mcp or (not sys.stdin.isatty() and not urls and not args.once):
         run_mcp_server()
     else:
-        urls = [u.strip() for u in args.target_url.split(",") if u.strip()] if args.target_url else None
         if args.once:
             raise SystemExit(run_once_check(urls))
         run_cli_mode(
